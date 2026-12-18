@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding portfolio gallery, preview</title>
+<meta name="claude:search" content="A wedding planner portfolio laid out like a Pinterest board: a masonry wall of photos from one real Vietnamese wedding in Hà Nội, from the engagement ceremony at the bride's home to the reception. Visitors filter by ceremony and open any photo to see the moment, its time and what the planner handled. Ivory, wine red and gold with an elegant serif.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fbf8f3;--ink:#2b2224;--mut:#85766f;--wine:#6e1f2e;--gold:#b08d57;--line:rgba(43,34,36,.12);--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{max-width:1320px;margin:0 auto;padding:44px 20px 22px;display:grid;gap:14px;text-align:center;justify-items:center}
+header small{color:var(--mut);font-size:13px}
+h1{margin:0;font:500 clamp(42px,6vw,68px)/1 var(--serif)}h1 i{color:var(--wine)}
+.lead{margin:0;max-width:58ch;color:#4e4340}
+.couple{display:grid;gap:2px;margin-top:8px}.couple b{font:500 28px/1.1 var(--serif);color:var(--wine)}.couple span{font-size:13px;color:var(--mut)}
+.chips{position:sticky;top:0;z-index:3;background:rgba(251,248,243,.94);backdrop-filter:blur(8px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 18px;min-height:44px;font-size:14px;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fbf8f3}
+.chips button em{font-style:normal;opacity:.6;margin-left:6px;font-size:12px}
+</style>
+<header>
+  <small>Wedding planner · Hà Nội</small>
+  <h1>Minh Phuong <i>Ngo</i></h1>
+  <p class="lead">I plan Vietnamese weddings from the first ceremony to the last song. Here is one real wedding, the way it unfolded: tap any photo to see the moment and what I handled.</p>
+  <div class="couple"><b>Yến &amp; Sơn</b><span>Hà Nội · 10 &amp; 13 December 2026 · 3 ceremonies, 13 moments</span></div>
+</header>
+<nav class="chips" id="chips" aria-label="Filter by ceremony"></nav>
+
+<style>
+main{max-width:1320px;margin:0 auto;padding:22px 16px 60px}
+.wall{columns:4 260px;column-gap:16px}
+.pin{break-inside:avoid;margin:0 0 20px;display:block;width:100%;border:0;padding:0;background:none;text-align:left}
+.pin .im{display:block;width:100%;height:auto;border-radius:16px;background:#ece4da;transition:filter .2s,transform .2s}
+.pin:hover .im{filter:brightness(.92);transform:translateY(-2px)}
+.pin span{display:flex;justify-content:space-between;gap:10px;padding:8px 4px 0;font-size:13px}
+.pin b{font:500 18px/1.2 var(--serif)}.pin time{color:var(--mut);flex:none;padding-top:2px}
+.sec{column-span:all;margin:12px 0 18px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.sec:first-child{margin-top:0;border:0;padding-top:0}
+.sec h2{margin:0;font:500 34px/1.1 var(--serif);color:var(--wine)}.sec p{margin:0;color:var(--mut);font-size:13px}
+.note{max-width:1320px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:13px;text-align:center}
+@media (max-width:600px){.wall{columns:2;column-gap:10px}.pin{margin-bottom:14px}.pin .im{border-radius:12px}.pin b{font-size:16px}.pin time{display:none}.sec h2{font-size:28px}}
+</style>
+<main><div class="wall" id="wall"></div></main>
+<p class="note">Photos shared with the couple's permission. Planned with Everlynn.</p>
+
+<style>
+.lb{position:fixed;inset:0;z-index:10;background:rgba(27,22,24,.96);display:grid;grid-template-columns:minmax(0,1fr) 380px}
+.lb[hidden]{display:none}
+.st{position:relative;display:grid;place-items:center;padding:24px;min-height:0;touch-action:pan-y}
+.st img{max-width:100%;max-height:calc(100vh - 48px);border-radius:6px;object-fit:contain}
+.nv{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(251,248,243,.92);font-size:18px}
+.nv.p{left:16px}.nv.n{right:16px}
+.cap{background:var(--bg);padding:28px 28px 24px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.cap .x{align-self:end;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff}
+.cap small{color:var(--gold);font-weight:500}
+.cap h3{margin:0;font:500 38px/1.05 var(--serif)}.cap h3 i{color:var(--wine)}
+.cap .g{color:var(--mut);font-size:13px;margin:0}
+.cap p{margin:0;color:#4e4340}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.more button{border:0;padding:0;border-radius:8px;overflow:hidden;aspect-ratio:1;background:#ece4da;outline-offset:2px}
+.more button.on{outline:2px solid var(--wine)}
+.more img{width:100%;height:100%;object-fit:cover;display:block}
+.cnt{margin-top:auto;color:var(--mut);font-size:12px}
+@media (max-width:860px){.lb{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.st{padding:12px}.st img{max-height:58vh}.cap{max-height:42vh;padding:16px 20px;border-radius:16px 16px 0 0}.cap .x{position:absolute;top:12px;right:12px;background:rgba(251,248,243,.92)}.nv{display:none}.cap h3{font-size:30px}}
+</style>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <div class="st" id="st"><img id="lbi" alt=""><button class="nv p" id="pv" aria-label="Previous photo">←</button><button class="nv n" id="nx" aria-label="Next photo">→</button></div>
+  <aside class="cap" id="cap"></aside>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const G=[{n:'Lễ ăn hỏi',s:"The bride's family home · Thursday 10 December"},{n:'Xin dâu & thành hôn',s:'Both family homes · Sunday 13 December, from dawn'},{n:'Tiệc cưới',s:'Vin Palace, Long Biên · Sunday 13 December'}];
+const SZ=[[1600,1067],[1067,1600],[1201,1600],[1067,1600],[1067,1600],[1067,1600],[1600,1067],[1067,1600],[1600,1067],[1600,1067],[1067,1600],[1067,1600],[1600,1067],[1067,1600],[1600,1067],[1600,1067],[1600,1067],[1067,1600],[1067,1600],[1067,1600],[1067,1600],[1600,1067],[1600,1067],[1600,1067],[1067,1600],[1600,1067],[1600,1067],[1067,1600],[1067,1600],[1067,1600],[1067,1600],[1600,1067],[1600,1067],[1067,1600],[1067,1600],[1067,1600],[1067,1600],[1600,1067],[1067,1600]];
+const SP=[
+ {g:0,t:'Nhà gái <i>đón</i> nhà trai',s:'Gate welcome',h:'13:40',tags:['Procession line-up','Gate welcome','Photo team on site'],n:"The groom's family arrives at 13:35, lines up with the tráp for a quick photo, and the bride's family welcomes them at the gate at 13:40. I was on site from 10:15 to check the sweets, the music and the décor."},
+ {g:0,t:'Trao <i>tráp</i>',s:'Tráp exchange',h:'13:45',tags:['Bê tráp & đỡ tráp','3 symbolic trays','Lại quả'],n:"The young men hand the tráp to the young women's team in seven minutes. After the speeches, the two mothers exchange three symbolic trays while the photographer shoots, and the trays are set back for the lại quả."},
+ {g:0,t:'Mời trà & <i>gia tiên</i>',s:'Tea & altar',h:'14:30',tags:['Tea for both families','Speeches order','Church before 16:00'],n:"The couple serve tea to both families, each side introduces its relatives, then the couple and the bride's mother light incense at the ancestral altar. Gifts, photos and the return trays close the ceremony at 15:00, in time for the church blessing before 16:00."},
+ {g:1,t:'Lễ <i>xin dâu</i>',s:'Xin dâu',h:'07:00',tags:['Makeup from 2:00','Cơi trầu xin dâu','Dowry gifts'],n:"Makeup starts at 2:00 and the photo team arrives at 5:00. At 7:00 the groom's mother walks in with the betel tray to ask for the bride. Speeches, a scripture reading, the bride's mother brings her down, incense at the altar, tea for both families and the dowry gifts, all in 33 minutes."},
+ {g:1,t:'Rước dâu · <i>nhập trạch</i>',s:'Rước dâu',h:'08:21',tags:['Flower car','Quan họ singers','Nón quai thao'],n:"The flower car leaves at 7:36 and reaches the groom's home at 8:21. Quan họ singers greet the bride with “Khách đến chơi nhà”, and the groom's mother shelters her under a nón quai thao and leads her inside."},
+ {g:1,t:'Lễ <i>thành hôn</i>',s:'Thành hôn',h:'08:30',tags:['Ancestral altar','Quan họ “Mời nước mời trầu”','Tea for parents'],n:"Speeches from both families, incense at the groom's ancestral altar, quan họ “Mời nước mời trầu”, the couple pour tea for their parents, and the family gives the wedding gifts. Finished at 8:55, then everyone leaves for the venue."},
+ {g:2,t:'Change & <i>first look</i>',s:'First look',h:'09:45',tags:['Gown change','Flatlay & getting ready','First look'],n:"At the venue the bride changes into her gown and the mothers get a makeup touch-up. The groom rehearses with the dancers, then the first look at 9:45."},
+ {g:2,t:'The <i>rehearsal</i>',s:'Rehearsal',h:'10:00',tags:['Doors closed','Light & sound cues','Décor photos'],n:"Ballroom doors closed for a 15-minute rehearsal, then photos of the couple with the décor, while early guests enjoy the activities outside."},
+ {g:2,t:'Guest <i>welcome</i>',s:'Guest welcome',h:'10:15',tags:['360 video booth','Photobooth','Violin & tea break'],n:"Guests arrive to a 360 video booth, a photobooth, a tea break, wine and a violinist, then take their seats at 10:45."},
+ {g:2,t:'Walk in & <i>vows</i>',s:'Walk in & vows',h:'11:03',tags:['Walk-in cues','Shadow curtain','Thank you to parents'],n:"The groom walks in to live violin. The bride sings behind a lit curtain, then it drops as she walks in. The parents speak, the couple thank them with a handwritten letter and a painting for each family, then the rings."},
+ {g:2,t:'Champagne & <i>khai tiệc</i>',s:'Champagne toast',h:'11:23',tags:['Champagne cue','Dress change','Table visits'],n:"The groom pops the champagne and pours to open the feast. The bride changes dress and the couple and both families go from table to table."},
+ {g:2,t:'Songs for the <i>parents</i>',s:'Songs for the parents',h:'11:58',tags:['Violin & band','Groom sings','Song list'],n:"Violin and band play two songs for the parents, then the groom takes the mic for his own song."},
+ {g:2,t:'After <i>party</i>',s:'After party',h:'12:08',tags:['Band set','Dancers','Thank-you tags'],n:"The band plays five upbeat songs to start the after-party, while guests leave with thank-you tags and leftovers boxed for them."}];
+const PH=SP.flatMap((s,i)=>[0,1,2].map(k=>{const n=i*3+k;return{i,k,src:`../ys/ys-${String(i).padStart(2,'0')}-${k+1}.jpg`,w:SZ[n][0],h:SZ[n][1]}}));
+let f=-1,list=PH,cur=0;
+function chips(){$('chips').innerHTML=`<button aria-pressed="${f<0}" data-f="-1">All<em>${PH.length}</em></button>`+G.map((g,j)=>`<button aria-pressed="${f===j}" data-f="${j}">${g.n}<em>${PH.filter(p=>SP[p.i].g===j).length}</em></button>`).join('')}
+function wall(){list=PH.filter(p=>f<0||SP[p.i].g===f);let last=-1;
+ $('wall').innerHTML=list.map((p,n)=>{const s=SP[p.i],head=s.g!==last?`<div class="sec"><h2>${G[s.g].n}</h2><p>${G[s.g].s}</p></div>`:'';last=s.g;
+  return head+`<button class="pin" data-n="${n}" aria-label="${s.s}, photo ${p.k+1}"><img class="im" src="${p.src}" width="${p.w}" height="${p.h}" loading="${n<8?'eager':'lazy'}" alt=""><span><b>${s.s}</b><time>${s.h}</time></span></button>`}).join('')}
+function show(){const p=list[cur],s=SP[p.i];$('lbi').src=p.src;
+ $('cap').innerHTML=`<button class="x" id="lx" aria-label="Close">✕</button><small>${s.h} · moment ${p.i+1} of ${SP.length}</small><h3>${s.t}</h3><p class="g">${G[s.g].n} · ${G[s.g].s}</p><p>${s.n}</p><div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+ <div class="more">${[0,1,2].map(k=>`<button class="${k===p.k?'on':''}" data-k="${k}" aria-label="Photo ${k+1}"><img src="../ys/ys-${String(p.i).padStart(2,'0')}-${k+1}.jpg" alt=""></button>`).join('')}</div><p class="cnt">${cur+1} / ${list.length}</p>`}
+function open(n){cur=n;$('lb').hidden=false;document.body.style.overflow='hidden';show();$('lx').focus({preventScroll:true})}
+function close(){$('lb').hidden=true;document.body.style.overflow=''}
+const step=d=>{cur=(cur+d+list.length)%list.length;show()};
+$('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;f=+b.dataset.f;chips();wall();scrollTo({top:$('wall').offsetTop-90,behavior:'smooth'})};
+$('wall').onclick=e=>{const b=e.target.closest('.pin');if(b)open(+b.dataset.n)};
+$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
+$('cap').onclick=e=>{if(e.target.closest('#lx'))close();const k=e.target.closest('[data-k]');if(k){const p=list[cur],n=list.findIndex(q=>q.i===p.i&&q.k===+k.dataset.k);if(n>=0){cur=n;show()}}};
+$('st').onclick=e=>{if(e.target===$('st'))close()};
+addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+{let sx=null;$('st').addEventListener('pointerdown',e=>{sx=e.clientX});$('st').addEventListener('pointerup',e=>{if(sx==null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40)step(d<0?1:-1)})}
+chips();wall();
+}
+</script>
+</body></html>
