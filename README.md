@@ -1,8 +1,6 @@
-# Wedding planner portfolio
+# Wedding venue map, ville style
 
-Minh Phuong Ngo, wedding planner in Hà Nội.
+A 3D wedding planner portfolio in the pastel pixel style of ville: the Yến & Sơn wedding in Hà Nội, moment by moment, with real photos.
 
-- `index.html`: 3D map of the Yến & Sơn wedding, moment by moment
-- `gallery/`: the same wedding as a photo wall
-- `ville/`: the first version of the map, in the pastel pixel-game style of the ville portfolio
+- `index.html`: the map
 - `ys/`: web-size photos (shared with the couple's permission)
