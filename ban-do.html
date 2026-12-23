@@ -218,25 +218,6 @@ body.gal-on .car,body.gal-on .gm,body.gal-on .legend,body.gal-on .hint,body.gal-
 .pb span{position:absolute;left:8px;bottom:6px;font:10px var(--pixel);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .pb::before{content:"◉";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:28px var(--pixel);color:rgba(255,255,255,.55)}
 .gal .pb{aspect-ratio:3/4}
-.lb{position:fixed;inset:0;z-index:12;background:rgba(24,18,30,.97);backdrop-filter:blur(6px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));color:#fff}
-.lb-top{display:flex;align-items:center;gap:10px}
-.lb-top span{white-space:nowrap;flex:none;font:12px var(--pixel);background:rgba(255,255,255,.12);border-radius:999px;padding:8px 12px}
-.lb-dots{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.lb-dots button{flex:none}
-.lb-dots button{width:34px;height:34px;border-radius:8px;border:2px solid #ff888c;background:#ff888c;color:#fff;font:10px var(--pixel);padding:0}
-.lb-dots button.on{background:var(--pink);border-color:#171412}
-.lb-x{margin-left:auto;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:14px var(--pixel)}
-.lb-st{position:relative;display:grid;place-items:center;touch-action:pan-y;min-height:0}
-.lb-img{width:min(100%,calc((100vh - 290px)*1.5));aspect-ratio:3/2;border-radius:14px;border:2px solid #fff;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.lb-img::before{content:"◉";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:54px var(--pixel);color:rgba(255,255,255,.5)}
-.lb-img span{position:absolute;left:14px;bottom:10px;font:12px var(--pixel);text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.92);color:var(--ink);font:14px var(--pixel);padding:0}
-.lb-p{left:0}.lb-n{right:0}
-.lb-cap{background:var(--paper);color:var(--ink);border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:900px;width:100%;margin:0 auto}
-.lb-cap b{font:normal 15px var(--pixel)}.lb-cap b em{font-style:normal;color:#b9455b}
-.lb-cap small{color:var(--muted);font-size:18px}
-.lb-cap p{margin:0;flex-basis:100%;font-size:19px;line-height:1.15;color:#3d3833}
-.lb-cap button{margin-left:auto;font:11px var(--pixel);background:var(--pink);color:#fff;border:0;border-radius:999px;padding:9px 12px;min-height:40px}
-@media (max-width:600px){.lb-nav{display:none}.lb-img{width:100%}.lb-dots button{width:28px;height:28px}.lb-top span{padding:7px 9px;font-size:10px}.lb-x{flex:none}}
 </style>
 <style>
 /* Lớp áo chez nous: góc vuông, kẻ mảnh, serif hẹp */
@@ -251,18 +232,12 @@ body{letter-spacing:0}.bar *,.menu,.menu *,.legend,.legend *,.sheet,.sheet *,.hv
 .desc{font-size:19px;line-height:1.6}.sheet h4{font-size:14px;letter-spacing:0}.tags span{border:0;border-bottom:1px solid var(--line);background:none;padding:2px 0;margin-right:12px}.see button{border:1px solid var(--ink);background:none}.smp{border-top:1px solid var(--line)}
 .pb{border:0;filter:saturate(.8) contrast(.93) brightness(1.05) sepia(.1)}.pb:hover{filter:none;transform:none}.pb::before,.lb-img::before{display:none}
 .gv{background:var(--paper)}.gv-sec{border:0;border-top:1px solid var(--ink);padding:22px 0;background:none}.gv-h i{border:0;font:500 22px/1 var(--serif)}.gv-h h3{font:500 40px/1.15 var(--serif);}.gv-h h3 b{color:inherit;font-style:normal}.gv-h button,.gv-f button{border:1px solid var(--line);font-size:14px;background:none}.gv-sec p{font-size:19px;line-height:1.6}
-.lb{background:#131211}.lb-img{border:0;box-shadow:none}.lb-img[style*=url]{background-color:#131211!important}.lb-cap b{font:500 28px/1.15 var(--serif);}.lb-cap b em{color:inherit;font-style:normal}.lb-cap p{font-size:18px;line-height:1.55}.lb-dots button{border:0}.lb-top span,.lb-x{background:none;border:0}
 .genav .gen{font-size:15px}
 .plq h2,.gv-h h3{font-family:Ballet,cursive!important;font-weight:400!important;letter-spacing:0!important;line-height:1.7!important;font-size:36px!important;padding:6px 0 8px 10px}.gv-h h3{font-size:30px!important}
 @media (max-width:760px){.plq h2{font-size:36px}.play .lbl{display:inline}}
 .play,.vw:hover,.play:hover{color:#171412!important}.play:hover{background:#bddbff}.bub button,.hv-f button,.lb-cap button,.bub .bi,.hv-h i,.gv-h i,.lg-stop i,.lb-dots button,.gv-f button[aria-pressed=true]{color:#171412!important}
 </style>
 <section class="gv" id="gv" hidden aria-label="Gallery"><div class="gv-in" id="gvin"></div></section>
-<div class="lb" id="lb" hidden role="dialog" aria-label="Photo viewer">
-  <div class="lb-top"><span id="lbc"></span><div class="lb-dots" id="lbdots"></div><button class="lb-x" id="lbx" aria-label="Close the photo">X</button></div>
-  <div class="lb-st" id="lbst"><div class="lb-img" id="lbimg"></div><button class="lb-nav lb-p" id="lbp" aria-label="Previous photo">◀</button><button class="lb-nav lb-n" id="lbn" aria-label="Next photo">▶</button></div>
-  <div class="lb-cap" id="lbcap"></div>
-</div>
 
 
 <style>
@@ -274,14 +249,13 @@ body{letter-spacing:0}.bar *,.menu,.menu *,.legend,.legend *,.sheet,.sheet *,.hv
 <style>
 /* Ảnh và ảnh lớn mở ở khung bên, bản đồ vẫn chạy phía sau */
 body.gal-on .car,body.gal-on .gm,body.gal-on .legend,body.gal-on .clk{display:revert!important}body.gal-on .gm{display:flex!important;right:calc(472px + env(safe-area-inset-right,0px))}body.gal-on .clk{display:inline!important}
-body .gv,body .lb{inset:calc(84px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) auto;width:440px;max-width:calc(100% - 32px);border:1px solid var(--ink);background:var(--paper);color:var(--ink);backdrop-filter:none}
-body .gv{z-index:7;padding:0 20px 24px;animation:pkin .28s ease}body .lb{z-index:12;padding:12px 16px 16px;animation:none}@keyframes pkin{from{transform:translateX(110%)}}@media(prefers-reduced-motion:reduce){body .gv{animation:none}}
+body .gv{inset:calc(84px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) auto;width:440px;max-width:calc(100% - 32px);border:1px solid var(--ink);background:var(--paper);color:var(--ink);backdrop-filter:none}
+.sheet .to{display:block;max-width:100%;max-height:44vh;width:auto;margin:44px auto 8px}.sheet .plq{padding-top:12px}.sheet .gal .pb{aspect-ratio:3/2}.sheet .gal .pb.on{outline:2px solid #ff888c;outline-offset:2px}body .gv{z-index:7;padding:0 20px 24px;animation:pkin .28s ease}@keyframes pkin{from{transform:translateX(110%)}}@media(prefers-reduced-motion:reduce){body .gv{animation:none}}
 .gv-x{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;background:var(--paper);margin:0 -20px 6px;padding:10px 12px 10px 20px;font-size:17px}.gv-x button{width:44px;height:44px;border:0;background:none;font-size:18px;color:inherit}
 body .gv-f{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px 10px;padding:0 20px}body .gv-f button{flex:none}
 body .gv-h h3{font-size:26px!important}body .gv-h small{font-size:14px}body .gv-h button{margin-left:0}body .gv-sec p{font-size:16px}
 body .gv-grid{grid-template-columns:1fr 1fr}body .gv-grid .pb{aspect-ratio:1;height:auto}body .gv-grid .pb:first-child{grid-column:1/3;grid-row:auto;aspect-ratio:4/3}
-body .lb-top span,body .lb-x{color:var(--ink);background:none}body .lb-top span{padding:0}body .lb-img{width:100%;height:100%;aspect-ratio:auto}body .lb-img[style*=url]{background-color:transparent!important}body .lb-cap{padding:0;background:none}body .lb-cap b{font-size:20px}body .lb-cap p{font-size:16px}body .lb-nav{display:block;border:1px solid var(--ink)}
-@media(max-width:760px){body.gal-on .gm,body.gal-on .clk{display:none!important}body .gv,body .lb{inset:auto 10px calc(10px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;height:62vh}@keyframes pkin{from{transform:translateY(110%)}}}
+@media(max-width:760px){body.gal-on .gm,body.gal-on .clk{display:none!important}body .gv{inset:auto 10px calc(10px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;height:62vh}@keyframes pkin{from{transform:translateY(110%)}}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script>
@@ -547,11 +521,11 @@ function stopTarget(i,v){const s=SP[i],ppu=innerHeight/(v*vScale()),p=new T.Vect
  if(open){if(innerWidth<=760)p.add(new T.Vector3(-Math.sin(azT),0,-Math.cos(azT)).multiplyScalar(-innerHeight*.2/(ppu*Math.max(.3,Math.sin(elT)))));
   else p.add(new T.Vector3(Math.cos(azT),0,-Math.sin(azT)).multiplyScalar(200/ppu))}
  return p}
-function select(i,fromCar){cur=i;markSigns();if(!$('gv').hidden&&i>=0){gMoment=i;drawGallery();$('gv').scrollTop=0;closeLb()}document.querySelectorAll('#schl button').forEach((c,k)=>c.classList.toggle('on',k===i));
+function select(i,fromCar){cur=i;markSigns();if(!$('gv').hidden&&i>=0){gMoment=i;drawGallery();$('gv').scrollTop=0;}document.querySelectorAll('#schl button').forEach((c,k)=>c.classList.toggle('on',k===i));
  if(i<0){closeSheet();return}hrT=SP[i].h;const v=Math.hypot(SP[i].p[0],SP[i].p[1])>40?(open?46:48):(open?26:30),p=stopTarget(i,v);flyTo(p.x,p.z,v);
  $('bub').innerHTML=`<i class="bi">${i+1}</i><span><b>${SP[i].s}</b><small>${fmt(SP[i].h)} · ${GR[SP[i].g].n}</small></span><button data-open="${i}">Mở</button>`;
  if(open)drawSheet()}
-function go(i,o){if(o){hideGal();closeLb();$('schb').setAttribute('aria-expanded','false');open=true;document.body.classList.add('sheet-on');$('sheet').classList.add('open')}select(i);if(o)drawSheet();hideHint()}
+function go(i,o,k=0){if(o){shot=k;hideGal();$('schb').setAttribute('aria-expanded','false');open=true;document.body.classList.add('sheet-on');$('sheet').classList.add('open')}select(i);if(o)drawSheet();hideHint()}
 function closeSheet(){open=false;document.body.classList.remove('sheet-on');$('sheet').classList.remove('open')}
 function homeP(){const p=new T.Vector3(0,0,1);if(innerWidth>900){const ppu=innerHeight/(VHOME*vScale());p.add(new T.Vector3(Math.sin(AZ0),0,Math.cos(AZ0)).multiplyScalar(-40/ppu))}return p}
 function home(){stop();select(-1);const p=homeP();flyTo(p.x,p.z,VHOME);north();hrT=15}
@@ -568,15 +542,15 @@ function drawSched(){$('schl').innerHTML=SP.map((s,i)=>(i===0||SP[i-1].g!==s.g?`
 function drawList(){$('lgp').innerHTML=`<div class="lg-s"><h5>${W[sel].name}</h5></div>`+SP.map((s,i)=>`<button class="lg-stop${i===cur?' on':''}" data-sel="${i}"><i>${i+1}</i>${s.s}<small>${fmt(s.h)}</small></button>`).join('')}
 function drawSheet(){if(cur<0)return;const s=SP[cur],w=W[sel],pl=w.pal;
  $('sheet').innerHTML=`<button class="x" id="sx" aria-label="Đóng">X</button>
+ ${w.ph?`<img class="to" src="${phSrc(cur,shot,true)}" alt="${s.s}">`:""}<div class="gal">${[0,1,2].map(k=>phBtn(cur,k).replace('class="pb"',`class="pb${k===shot?" on":""}" aria-pressed="${k===shot}"`)).join('')}</div>
  <div class="plq"><span class="arr">${fmt(s.h)}, điểm ${cur+1}/${SP.length}</span><h2>${s.t}</h2><p class="sec">${GR[s.g].n} · ${GR[s.g].sub}</p></div>
  <p class="desc">${note(cur)}</p>
  <h4>Mình đã lo</h4><div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div>
- <h4>Bấm để xem ảnh lớn</h4><div class="gal">${[0,1,2].map(k=>phBtn(cur,k)).join('')}</div>
  <div class="see"><button id="pv">← ${SP[(cur+SP.length-1)%SP.length].s}</button><button id="nx">${SP[(cur+1)%SP.length].s} →</button></div>
  <p class="smp">${W[sel].sp?"Giờ giấc lấy từ lịch thật của ngày cưới.":"Sample wedding: the notes and photo tiles are placeholders for real ones."}</p>`}
 const onSel=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.open!=null){stop();go(+b.dataset.open,true)}else if(b.dataset.sel!=null){stop();select(+b.dataset.sel)}};
 $('schl').addEventListener('click',e=>{onSel(e);if(innerWidth<=760)$('schb').setAttribute('aria-expanded','false')});$('bub').addEventListener('click',onSel);$('lgp').addEventListener('click',onSel);
-$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.w;setPal(W[sel]);setEnv(W[sel].env);drawSeg();drawSched();SP=W[sel].sp||SP0;GR=W[sel].gr||GR0;stop();closeSheet();hideHv(true);cur=-1;makeSigns();markSigns();LIST=SP.flatMap((s,i)=>[0,1,2].map(k=>({i,k})));gMoment=-1;drawSched();closeLb();if(!$('gv').hidden)drawGallery();$('bub').hidden=true;if($('gv').hidden)home()};
+$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.w;setPal(W[sel]);setEnv(W[sel].env);drawSeg();drawSched();SP=W[sel].sp||SP0;GR=W[sel].gr||GR0;stop();closeSheet();hideHv(true);cur=-1;makeSigns();markSigns();LIST=SP.flatMap((s,i)=>[0,1,2].map(k=>({i,k})));gMoment=-1;drawSched();if(!$('gv').hidden)drawGallery();$('bub').hidden=true;if($('gv').hidden)home()};
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();if(b.id==='sx'){closeSheet();select(cur,true)}if(b.id==='nx')go((cur+1)%SP.length,true);if(b.id==='pv')go((cur+SP.length-1)%SP.length,true)};
 $('play').onclick=play;
 const tab=p=>{$('legend').classList.remove('closed');$('lgx').textContent='–';document.querySelectorAll('.lg-t').forEach(t=>{const on=t.dataset.p===p;t.setAttribute('aria-selected',on);$(t.dataset.p).hidden=!on})};
@@ -599,22 +573,12 @@ function drawGallery(){const w=W[sel],show=gMoment<0?SP.map((_,i)=>i):[gMoment];
  `<p class="smp">${W[sel].sp?"Ba ảnh cho mỗi khoảnh khắc.":"Sample wedding: the coloured tiles stand in for real photos."}</p>`}
 function showGallery(on){stop();$('gv').hidden=!on;document.body.classList.toggle('gal-on',on);$('bview').innerHTML=on?'Đóng ảnh':'Ảnh';$('bview').setAttribute('aria-label',on?'Đóng khung ảnh':'Xem ảnh');if(on){gMoment=cur;closeSheet();$('bub').hidden=true;drawGallery();$('gv').scrollTop=0}}
 function hideGal(){if($('gv').hidden)return;$('gv').hidden=true;document.body.classList.remove('gal-on');$('bview').innerHTML='Ảnh';$('bview').setAttribute('aria-label','Xem ảnh')}
-function openLb(i,k){lbIdx=LIST.findIndex(p=>p.i===i&&p.k===k);$('lb').hidden=false;drawLb();$('lbx').focus({preventScroll:true})}
-function closeLb(){$('lb').hidden=true}
-function drawLb(){const{i,k}=LIST[lbIdx],w=W[sel],s=SP[i];
- $('lbc').textContent=`${lbIdx+1} / ${LIST.length}`;
- $('lbimg').style.background=phBg(w,i,k,'contain');$('lbimg').innerHTML=w.ph?'':`<span>photo ${k+1} of ${NPH} · ${s.s}</span>`;
- $('lbdots').innerHTML=SP.map((x,j)=>`<button class="${j===i?'on':''}" data-lm="${j}" aria-label="${x.s}">${j+1}</button>`).join('');
- $('lbcap').innerHTML=`<b>${fmt(s.h)} · ${s.t.replace(/<b>/g,'<em>').replace(/<\/b>/g,'</em>')}</b><small>${GR[s.g].n}</small><button data-map="${i}">Xem trên bản đồ</button><p>${note(i)}</p>`}
-const lbStep=d=>{lbIdx=(lbIdx+d+LIST.length)%LIST.length;drawLb()};
-$('lbp').onclick=()=>lbStep(-1);$('lbn').onclick=()=>lbStep(1);$('lbx').onclick=closeLb;
-$('lbdots').onclick=e=>{const b=e.target.closest('[data-lm]');if(b){lbIdx=LIST.findIndex(p=>p.i===+b.dataset.lm);drawLb()}};
-{let sx=null;const st=$('lbst');st.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))sx=e.clientX});
- st.addEventListener('pointerup',e=>{if(sx==null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40)lbStep(d<0?1:-1)});}
-addEventListener('keydown',e=>{if(!$('lb').hidden){if(e.key==='ArrowRight')lbStep(1);else if(e.key==='ArrowLeft')lbStep(-1);else if(e.key==='Escape')closeLb();e.stopImmediatePropagation();return}
+let shot=0;
+function showPhoto(i,k){stop();if(open&&cur===i&&$('gv').hidden){shot=k;drawSheet();return}go(i,true,k);$('sheet').scrollTop=0}
+addEventListener('keydown',e=>{
  if(!$('gv').hidden&&e.key==='Escape'){showGallery(false);e.stopImmediatePropagation()}},true);
-const toMap=i=>{closeLb();showGallery(false);go(i,true)};
-document.addEventListener('click',e=>{const p=e.target.closest('[data-ph]');if(p){const[i,k]=p.dataset.ph.split('-').map(Number);openLb(i,k);return}
+const toMap=i=>{showGallery(false);go(i,true)};
+document.addEventListener('click',e=>{const p=e.target.closest('[data-ph]');if(p){const[i,k]=p.dataset.ph.split('-').map(Number);showPhoto(i,k);return}
  const m=e.target.closest('[data-map]');if(m){toMap(+m.dataset.map);return}
  if(e.target.closest('[data-gx]')){showGallery(false);return}const g=e.target.closest('[data-gm]');if(g){gMoment=+g.dataset.gm;drawGallery()}});
 $('bview').onclick=()=>showGallery($('gv').hidden);$('mgal').onclick=menuGo(()=>showGallery(true));
