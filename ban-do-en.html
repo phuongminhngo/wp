@@ -250,7 +250,15 @@ body{letter-spacing:0}.bar *,.menu,.menu *,.legend,.legend *,.sheet,.sheet *,.hv
 /* Ảnh và ảnh lớn mở ở khung bên, bản đồ vẫn chạy phía sau */
 body.gal-on .car,body.gal-on .gm,body.gal-on .legend,body.gal-on .clk{display:revert!important}body.gal-on .gm{display:flex!important;right:calc(472px + env(safe-area-inset-right,0px))}body.gal-on .clk{display:inline!important}
 body .gv{inset:calc(84px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) auto;width:440px;max-width:calc(100% - 32px);border:1px solid var(--ink);background:var(--paper);color:var(--ink);backdrop-filter:none}
-.sheet .to{display:block;max-width:100%;max-height:44vh;width:auto;margin:44px auto 8px}.sheet .plq{padding-top:12px}.sheet .gal .pb{aspect-ratio:3/2}.sheet .gal .pb.on{outline:2px solid #ff888c;outline-offset:2px}body .gv{z-index:7;padding:0 20px 24px;animation:pkin .28s ease}@keyframes pkin{from{transform:translateX(110%)}}@media(prefers-reduced-motion:reduce){body .gv{animation:none}}
+.sheet .to{display:block;max-width:100%;max-height:44vh;width:auto;margin:44px auto 8px}.sheet .plq{padding-top:12px}.sheet .gal .pb{aspect-ratio:3/2}.sheet .gal .pb.on{outline:2px solid #ff888c;outline-offset:2px}/* Ảnh bên trái, chuyện bên phải: xem hết trong một khung, không cần lướt */
+body .sheet{width:min(660px,56vw);padding:18px;display:flex;flex-direction:column;bottom:auto;max-height:calc(100% - 100px)}body.sheet-on .gm{right:calc(min(660px,56vw) + 32px + env(safe-area-inset-right,0px))}
+.sheet .x{position:absolute;top:12px;right:12px;margin:0;float:none}.s2{flex:1 1 auto;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1.1fr) minmax(0,1fr);gap:22px}
+.s-a{display:flex;flex-direction:column;gap:8px;min-height:0}.sheet .s-a .to{flex:0 1 auto;min-height:0;max-height:none;max-width:100%;width:100%;height:auto;margin:0;object-fit:contain;object-position:50% 0}.s-a .gal{flex:none;gap:6px}
+.sheet .plq{margin:0;padding:2px 40px 0 0}.sheet .plq h2{font-size:29px!important;line-height:1.45!important;padding:14px 0 10px 8px;margin:0 -40px 0 0}.sheet .plq .sec{font-size:14px;line-height:1.45;margin:2px -40px 0 0}.sheet .desc{font-size:16.5px;line-height:1.6;margin:12px 0 14px}.sheet .tags span{font-size:14px}
+.sheet .see{flex:none;margin-top:14px}.sheet .see button{font-size:14px;padding:4px 10px;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.see span{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1100px),(max-height:620px){.sheet .tags{display:none}.sheet .desc{font-size:16px;line-height:1.55;margin-bottom:0}}
+@media(max-width:760px){body .sheet{width:auto;padding:14px;max-height:70vh;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.s2{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:14px}.s-a .gal{gap:4px}.sheet .plq h2{font-size:25px!important}.sheet .plq .sec,.sheet .tags{display:none}.sheet .desc{font-size:15px;line-height:1.5;margin:4px 0 0}.sheet .see{margin-top:12px}}
+body .gv{z-index:7;padding:0 20px 24px;animation:pkin .28s ease}@keyframes pkin{from{transform:translateX(110%)}}@media(prefers-reduced-motion:reduce){body .gv{animation:none}}
 .gv-x{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;background:var(--paper);margin:0 -20px 6px;padding:10px 12px 10px 20px;font-size:17px}.gv-x button{width:44px;height:44px;border:0;background:none;font-size:18px;color:inherit}
 body .gv-f{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px 10px;padding:0 20px}body .gv-f button{flex:none}
 body .gv-h h3{font-size:26px!important}body .gv-h small{font-size:14px}body .gv-h button{margin-left:0}body .gv-sec p{font-size:16px}
@@ -519,7 +527,7 @@ addEventListener('pointerdown',e=>{if(!$('ctxm').hidden&&!$('ctxm').contains(e.t
 let cur=-1,sel=0,open=false,timer=null,carLock=0;
 function stopTarget(i,v){const s=SP[i],ppu=innerHeight/(v*vScale()),p=new T.Vector3(s.p[0],0,s.p[1]);
  if(open){if(innerWidth<=760)p.add(new T.Vector3(-Math.sin(azT),0,-Math.cos(azT)).multiplyScalar(-innerHeight*.2/(ppu*Math.max(.3,Math.sin(elT)))));
-  else p.add(new T.Vector3(Math.cos(azT),0,-Math.sin(azT)).multiplyScalar(200/ppu))}
+  else p.add(new T.Vector3(Math.cos(azT),0,-Math.sin(azT)).multiplyScalar(($('sheet').offsetWidth/2+8)/ppu))}
  return p}
 function select(i,fromCar){cur=i;markSigns();if(!$('gv').hidden&&i>=0){gMoment=i;drawGallery();$('gv').scrollTop=0;}document.querySelectorAll('#schl button').forEach((c,k)=>c.classList.toggle('on',k===i));
  if(i<0){closeSheet();return}hrT=SP[i].h;const v=Math.hypot(SP[i].p[0],SP[i].p[1])>40?(open?46:48):(open?26:30),p=stopTarget(i,v);flyTo(p.x,p.z,v);
@@ -542,12 +550,9 @@ function drawSched(){$('schl').innerHTML=SP.map((s,i)=>(i===0||SP[i-1].g!==s.g?`
 function drawList(){$('lgp').innerHTML=`<div class="lg-s"><h5>${W[sel].name}</h5></div>`+SP.map((s,i)=>`<button class="lg-stop${i===cur?' on':''}" data-sel="${i}"><i>${i+1}</i>${s.s}<small>${fmt(s.h)}</small></button>`).join('')}
 function drawSheet(){if(cur<0)return;const s=SP[cur],w=W[sel],pl=w.pal;
  $('sheet').innerHTML=`<button class="x" id="sx" aria-label="Close">X</button>
- ${w.ph?`<img class="to" src="${phSrc(cur,shot,true)}" alt="${s.s}">`:""}<div class="gal">${[0,1,2].map(k=>phBtn(cur,k).replace('class="pb"',`class="pb${k===shot?" on":""}" aria-pressed="${k===shot}"`)).join('')}</div>
- <div class="plq"><span class="arr">${fmt(s.h)}, stop ${cur+1}/${SP.length}</span><h2>${s.t}</h2><p class="sec">${GR[s.g].n} · ${GR[s.g].sub}</p></div>
- <p class="desc">${note(cur)}</p>
- <h4>What we took care of</h4><div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div>
- <div class="see"><button id="pv">← ${SP[(cur+SP.length-1)%SP.length].s}</button><button id="nx">${SP[(cur+1)%SP.length].s} →</button></div>
- <p class="smp">${W[sel].sp?"Times come from the real wedding schedule.":"Sample wedding: the notes and photo tiles are placeholders for real ones."}</p>`}
+ <div class="s2"><div class="s-a">${w.ph?`<img class="to" src="${phSrc(cur,shot,true)}" alt="${s.s}">`:""}<div class="gal">${[0,1,2].map(k=>phBtn(cur,k).replace('class="pb"',`class="pb${k===shot?" on":""}" aria-pressed="${k===shot}"`)).join('')}</div></div>
+ <div class="s-b"><div class="plq"><span class="arr">${fmt(s.h)}, stop ${cur+1}/${SP.length}</span><h2>${s.t}</h2><p class="sec">${GR[s.g].n} · ${GR[s.g].sub}</p></div><p class="desc">${note(cur)}</p><div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></div>
+ <div class="see"><button id="pv">← <span>${SP[(cur+SP.length-1)%SP.length].s}</span></button><button id="nx"><span>${SP[(cur+1)%SP.length].s}</span> →</button></div>`}
 const onSel=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.open!=null){stop();go(+b.dataset.open,true)}else if(b.dataset.sel!=null){stop();select(+b.dataset.sel)}};
 $('schl').addEventListener('click',e=>{onSel(e);if(innerWidth<=760)$('schb').setAttribute('aria-expanded','false')});$('bub').addEventListener('click',onSel);$('lgp').addEventListener('click',onSel);
 $('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.w;setPal(W[sel]);setEnv(W[sel].env);drawSeg();drawSched();SP=W[sel].sp||SP0;GR=W[sel].gr||GR0;stop();closeSheet();hideHv(true);cur=-1;makeSigns();markSigns();LIST=SP.flatMap((s,i)=>[0,1,2].map(k=>({i,k})));gMoment=-1;drawSched();if(!$('gv').hidden)drawGallery();$('bub').hidden=true;if($('gv').hidden)home()};
