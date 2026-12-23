@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chez nous, wedding planner</title>
-<link rel="alternate" hreflang="vi" href="index.html"><link rel="alternate" hreflang="en" href="en.html">
+<link rel="alternate" hreflang="vi" href="index.html"><link rel="alternate" hreflang="en" href="en.html"><link rel="alternate" hreflang="fr" href="fr.html">
 <link rel="icon" href="logo/tim.svg" type="image/svg+xml">
 <meta name="claude:search" content="A Vietnamese wedding planner website in a 1990s Japanese editorial magazine style: an airy centred landing page with a tilted photo collage of recent weddings, services, process, planning tips and brand story, a portfolio page, and a page per wedding (one is a labelled sample without photos) with its facts, story and a Pinterest-style photo gallery. Visitors filter and search photos, open one to read about the moment, walk through one wedding day on an embedded 3D map, save ideas and write an enquiry. Large calligraphic script titles, vertical type, pastel coral, baby blue, butter and pink, penned flourishes, stars and cross-stitch lettering, hand-drawn dachshunds, a hand-drawn dachshund and heart logo.">
 <style>
@@ -45,7 +45,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.16;margin:0;text
 <header class="top">
  <nav aria-label="Menu"><span class="hang"><a href="#portfolio">Đám cưới</a><a href="#dich-vu">Dịch vụ</a><a href="#quy-trinh">Quy trình</a><a href="#ve-chez-nous">Về chez nous</a></span></nav>
  <a class="logo" href="#dau-trang" aria-label="chez nous, về trang đầu"><img src="logo/tim.svg" width="200" height="189" alt=""></a>
- <nav aria-label="Liên hệ"><a class="nn" href="en.html" hreflang="en" lang="en" aria-label="English version">EN</a><a class="luu" id="sv" href="#da-luu" hidden>Đã lưu <span class="cnt" style="margin-left:6px">0</span></a><a class="hen" href="#lien-he">Đặt hẹn</a></nav>
+ <nav aria-label="Liên hệ"><span class="ngn"><a class="nn" href="en.html" hreflang="en" lang="en" aria-label="English version">EN</a><a class="nn" href="fr.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a><a class="luu" id="sv" href="#da-luu" hidden>Đã lưu <span class="cnt" style="margin-left:6px">0</span></a></span><a class="hen" href="#lien-he">Đặt hẹn</a></nav>
 </header>
 
 <style>
@@ -216,7 +216,7 @@ a.lk,.tg button,.xem a{text-decoration-color:var(--hong)!important;text-decorati
 .lh h2{font-size:clamp(34px,4.3vw,62px)!important}#lien-he .t1{opacity:.42}#lien-he .t2{opacity:.6}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #lien-he .t{opacity:.14}}:root[data-theme=dark] #lien-he .t{opacity:.14}
 .cuoi{padding-top:clamp(40px,5vw,76px)}.ba-chu{padding-top:30px;gap:clamp(20px,4vw,60px)}.ba-chu svg{width:clamp(58px,7vw,96px)}footer{flex-direction:column;text-align:center;align-items:center}footer .fn{justify-content:center}
 @media(max-width:760px){#lien-he .sao:nth-of-type(-n+6){display:none}.mo .sao:first-child{left:5%!important;top:6%!important;width:32px!important;height:32px!important}#quy-trinh .sao:nth-of-type(n+5),#quy-trinh .sao:nth-of-type(2){display:none}.nhan img{width:1em}.lh .ngu2{display:none}}
-.nn{font-size:14px;letter-spacing:.04em}
+.nn{font-size:14px;letter-spacing:.04em}.ngn{display:flex;gap:inherit}@media(max-width:940px){.ngn{grid-column:1;grid-row:1;justify-self:start;gap:14px}}
 .kenh{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 /* Tuyên ngôn */
 #tuyen-ngon{position:relative;background:light-dark(#fcdfe9,#4a2f3a);padding:clamp(60px,8vw,120px) var(--g) clamp(48px,6vw,88px);margin-top:clamp(56px,7vw,100px)}#tuyen-ngon>:not(.hv){position:relative;z-index:1}#tuyen-ngon p{max-width:35em;margin:0 auto 22px;font-size:18px;line-height:1.75;text-wrap:pretty}#tuyen-ngon .mo1{font-size:clamp(21px,2vw,27px);line-height:1.5;margin:20px auto 26px}#tuyen-ngon .mt b{font-weight:500;color:light-dark(#a83a50,#f6b9cf)}#tuyen-ngon img{display:block;width:130px;height:auto;margin:34px auto 0}#home #ve-chez-nous{padding-top:clamp(56px,7vw,104px)}#ve-chez-nous p{max-width:42em}#ve-chez-nous p+p{margin-top:16px}.lk.tr{display:inline;min-height:0}
@@ -361,7 +361,7 @@ addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===$('tally
 new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();tfNear=true;tally()}},{rootMargin:'600px 0px'}).observe($('tally'));
 const ro=new ResizeObserver(()=>{if(nc()!==cols)draw()});
 {const sw=e=>{const a=e.target.closest('[data-a]');if(a)$('sva').querySelectorAll('img').forEach(i=>i.classList.toggle('on',i.dataset.i===a.dataset.a))};$('svl').addEventListener('pointerover',sw);$('svl').addEventListener('focusin',sw)}
-{const a=document.querySelector('.nn'),b=a.getAttribute('href'),f=()=>a.setAttribute('href',b+location.hash);f();addEventListener('hashchange',f);addEventListener('doihash',f)}
+document.querySelectorAll('.nn').forEach(a=>{const b=a.getAttribute('href'),f=()=>a.setAttribute('href',b+location.hash);f();addEventListener('hashchange',f);addEventListener('doihash',f)});
 chips();const h0=location.hash.slice(1),i0=h0.startsWith('pin-')&&by[h0.slice(4)];lastH=bh=i0?'yen-son':h0;view=VW(lastH);render();if(i0)peek(i0);ro.observe($('wall'));if(SEC.includes(location.hash.slice(1)))toSec(location.hash.slice(1));addEventListener('hashchange',go);
 }
 </script>
