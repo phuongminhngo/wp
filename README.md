@@ -1,6 +1,7 @@
-# Wedding venue map, ville style
+# chez nous, bản đồ ngày cưới
 
-A 3D wedding planner portfolio in the pastel pixel style of ville: the Yến & Sơn wedding in Hà Nội, moment by moment, with real photos.
+Bản đồ 3D portfolio wedding planner theo nhận diện "chez nous": đám cưới Yến & Sơn ở Hà Nội, 13 điểm dừng với ảnh thật.
 
-- `index.html`: the map
-- `ys/`: web-size photos (shared with the couple's permission)
+- `index.html`: bản đồ
+- `ys/`: ảnh lớn, `nho/`: ảnh nhỏ (đã được cô dâu chú rể đồng ý chia sẻ)
+- `logo/`, `font/`: logo và phông chữ
