@@ -119,17 +119,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.16;margin:0;text
 </section>
 
 <style>
-#pin{padding:18px var(--g) 30px}
-.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:14px;text-underline-offset:5px;text-decoration-thickness:1px;font-size:15px}
-.big{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
-.big .pic img{display:block;width:100%;height:auto}
-.big .pic>.dc{height:100%;min-height:min(60vh,480px);display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,64px)}.big .dc h3{font-size:clamp(32px,4vw,50px)}
-.txt{padding:4px 0 0 clamp(28px,5vw,72px);display:flex;flex-direction:column;gap:20px;align-items:flex-start;justify-content:center}
-.txt h2{font-size:clamp(44px,5.8vw,84px);line-height:1.1}.txt .m{color:var(--mut);font-size:14px}@media(min-width:1000px){.txt{position:relative;padding-right:56px!important}.txt .m{position:absolute;right:0;top:0;writing-mode:vertical-rl;color:var(--ink)}}.txt p{max-width:56ch}
 .tg{display:flex;flex-wrap:wrap;gap:4px 22px}.tg button{min-height:44px;border:0;background:none;padding:0;font-size:15px;color:var(--acc);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
-@media(min-width:761px){.big.v{width:fit-content;grid-template-columns:auto minmax(0,1fr)}.big.v .pic img{width:auto;height:min(84vh,780px);max-width:48vw;object-fit:cover}}
-@media(max-width:760px){.big{grid-template-columns:minmax(0,1fr)}.txt{padding:24px 0 0;gap:16px}}
 .hd{padding:30px var(--g) 22px;font-size:clamp(38px,5vw,72px)}
 .none{margin:10px var(--g) 50px;padding:70px 20px;text-align:center;border-block:1px solid var(--line);display:grid;gap:22px;justify-items:center}.dai{width:min(300px,80%);height:auto}.none p{font:500 26px/1.35 var(--serif)}
 .wall{display:flex;gap:14px;align-items:flex-start;padding:0 var(--g) 72px;min-height:40vh}.wall>div{flex:1;display:grid;gap:14px}
@@ -140,11 +131,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.16;margin:0;text
 .sb svg{display:block;width:100%;height:100%}.sb[aria-pressed=true]{--f:#ff888c;color:#171412}
 @media(hover:hover){.p .sb[aria-pressed=false]{opacity:0;transition:opacity .2s}.p:hover .sb,.p:focus-within .sb{opacity:1!important}}
 .dc{color:var(--t);background:var(--c);padding:30px 24px 32px}
-.dc h3{font-size:36px;padding-right:26px}.dc.v{display:flex;flex-direction:row-reverse;justify-content:space-between;gap:12px}.dc.v h3{writing-mode:vertical-rl;padding:0;margin-top:26px;white-space:nowrap}.dc.v ul{flex:1;margin:0}.big .pic>.dc.v{flex-direction:row-reverse;align-items:center;justify-content:center}.big .dc.v ul{max-width:300px}.dc ul{list-style:none;margin:20px 0 0;padding:0;font-size:14px;line-height:1.45}
+.dc h3{font-size:36px;padding-right:26px}.dc.v{display:flex;flex-direction:row-reverse;justify-content:space-between;gap:12px}.dc.v h3{writing-mode:vertical-rl;padding:0;margin-top:26px;white-space:nowrap}.dc.v ul{flex:1;margin:0}.dc ul{list-style:none;margin:20px 0 0;padding:0;font-size:14px;line-height:1.45}
 .dc p{margin-top:14px;font-size:15px;line-height:1.6}.dc li{display:flex;gap:12px;padding:9px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}.dc li i{flex:none;font-style:normal;min-width:3.200em;font-variant-numeric:tabular-nums}.dc li u{flex:none;width:64px;height:40px}.dc li.s{align-items:center}
 @media(max-width:600px){.wall{gap:8px}.wall>div{gap:8px}.wall .dc{padding:20px 14px}.wall .dc h3{font-size:27px;padding-right:22px}.wall .dc.v h3{padding:0;font-size:25px}.wall .dc.v li{display:block}.wall .dc.v li i{display:block}.wall .dc p{font-size:14px}.wall .dc li u{width:36px;height:32px}.sb{top:4px;right:4px}.wall .dc li{gap:8px}}
 </style>
-<section id="pin" hidden></section>
 <h2 class="hd" id="hd" hidden></h2>
 <div class="none" id="none" hidden></div>
 <main class="wall" id="wall" aria-live="off"></main>
@@ -159,6 +149,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.16;margin:0;text
 <section class="dao" id="dao" hidden><div class="dd"><h2>Walk through a wedding day</h2><p>Thirteen stops, from the bride’s gate to the after-party. Click a numbered sign to see what happened there.</p></div>
 <div class="kh" data-map><img src="anh/ban-do.jpg" width="1600" height="900" loading="lazy" alt="3D map: the bride’s home, the banquet hall and the groom’s home on three small islands"></div></section>
 <div class="kt" id="kt" hidden></div>
+<aside id="pin" role="dialog" aria-labelledby="pk-h" tabindex="-1" hidden></aside>
 
 <style>
 .xem{text-align:center;padding:0 var(--g) 72px;margin-top:-28px}
@@ -229,6 +220,13 @@ a.lk,.tg button,.xem a{text-decoration-color:var(--hong)!important;text-decorati
 .cuoi{padding-top:clamp(40px,5vw,76px)}.ba-chu{padding-top:30px;gap:clamp(20px,4vw,60px)}.ba-chu svg{width:clamp(58px,7vw,96px)}footer{flex-direction:column;text-align:center;align-items:center}footer .fn{justify-content:center}
 @media(max-width:760px){#lien-he .sao:nth-of-type(-n+6){display:none}.mo .sao:first-child{left:5%!important;top:6%!important;width:32px!important;height:32px!important}#quy-trinh .sao:nth-of-type(n+5),#quy-trinh .sao:nth-of-type(2){display:none}.nhan img{width:1em}.lh .ngu2{display:none}}
 .nn{font-size:14px;letter-spacing:.04em}
+/* Xem ảnh ở khung bên, trang phía sau giữ nguyên */
+#pin{position:fixed;z-index:60;inset:0 0 0 auto;width:min(500px,100%);background:var(--bg);color:var(--ink);border-left:1px solid var(--ink);overflow:auto;overscroll-behavior:contain;padding:0 26px 40px;animation:pkin .28s ease}@keyframes pkin{from{transform:translateX(100%)}}
+.pk-t{position:sticky;top:0;z-index:2;display:flex;gap:6px;background:var(--bg);margin:0 -26px;padding:12px 20px}.pk-t button{width:44px;height:44px;border:0;background:none;color:inherit;font-size:20px;line-height:1}.pk-t button:hover{background:var(--bo)}.pk-t .x{margin-left:auto}
+.pk-a img{display:block;width:auto;height:auto;max-width:100%;max-height:60vh;margin:auto}.pk-a .dc{padding:30px 28px;min-height:300px}
+#pin h2{font-family:Ballet,"Pinyon Script",cursive;font-weight:400;letter-spacing:0;font-size:36px;line-height:1.5;padding-left:.12em;margin:14px 0 4px}#pin .m{font-size:14px;color:var(--mut);margin-top:20px}#pin .tg{margin:10px 0 14px}
+.pk-a .dc h3{display:none}.pk-a .dc{min-height:0!important}.pk-a .dc ul{margin-top:0}.pk-n{margin-top:34px;border-top:1px solid var(--line);padding-top:16px}.pk-n>p{font-size:14px;color:var(--mut);margin-bottom:12px}.pk-n div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pk-n img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+@media(max-width:760px){#pin{inset:auto 0 0;width:100%;height:86vh;height:86dvh;border:0;border-top:1px solid var(--ink);padding:0 18px 30px;animation-name:pkup}.pk-t{margin:0 -18px;padding:8px 12px}.pk-a img{max-height:48vh}}@keyframes pkup{from{transform:translateY(100%)}}@media(prefers-reduced-motion:reduce){#pin{animation:none}}
 /* Tựa nhỏ trên trang chủ cũng dùng Ballet, không đậm giả */
 #home h3{font-family:Ballet,"Pinyon Script",cursive;font-weight:400;font-synthesis:none;letter-spacing:0;line-height:1.55;text-wrap:balance}
 #home .gt .ba h3{font-size:clamp(27px,2.5vw,36px);margin:26px 0 10px}#home #dich-vu h3{font-size:clamp(28px,2.9vw,42px);padding-left:.1em;margin-bottom:10px}#home .bon h3{font-size:clamp(25px,2.4vw,34px);margin:10px 0 12px}#home .cn .ba h3{font-size:clamp(25px,2.3vw,33px);margin-top:20px}
@@ -307,32 +305,41 @@ function draw(){cols=nc();const c=Array.from({length:cols},()=>({h:0,a:[]}));lis
 function chips(){$('chips').innerHTML=['All',...T.slice(0,6)].map((t,i)=>`<button data-t="${i-1}" aria-pressed="${tag===i-1}">${E(t)}</button>`).join('')}
 function minis(){document.querySelectorAll('.cnt').forEach(c=>c.textContent=saved.length);$('sv').hidden=!saved.length;$('mini').innerHTML=saved.filter(i=>!by[i].doodle).slice(0,10).map(i=>`<img src="nho/ys-${i}.jpg" alt="${E(by[i].t)}">`).join('')}
 function empty(t,b){$('none').hidden=!t;$('none').innerHTML=t?'<img class="dai" src="logo/dai.svg" width="331" height="99" alt="">'+`<p>${t}</p>${b}`:''}
+// Khung bên xem ảnh: pk = ảnh đang mở, bh = địa chỉ trang phía sau
+let pk=null,bh='',opener=null;
+function peek(p){if(!pk)opener=document.activeElement;pk=p;
+ const sc=q=>(q.i!=null&&q.i===p.i?9:0)+q.tags.filter(t=>p.tags.includes(t)).length*2,gan=P.filter(q=>q!==p).map(q=>[sc(q),q]).sort((a,b)=>b[0]-a[0]).slice(0,6).map(a=>a[1]);
+ $('pin').innerHTML=`<div class="pk-t"><button data-pk="-1" aria-label="Previous photo">←</button><button data-pk="1" aria-label="Next photo">→</button><button class="x" data-pk="0" aria-label="Close">✕</button></div><div class="pk-a">${p.doodle?card({...p,v:0}):`<img src="anh/ys-${p.id}.jpg" width="${p.w}" height="${p.h}" alt="${E(p.t)}">`}</div><p class="m">${E(p.m)}</p><h2 id="pk-h">${E(p.t)}</h2><p>${E(p.n)}</p><div class="tg">${p.tags.filter(t=>t<6).map(t=>`<button data-g="${t}">${E(T[t])}</button>`).join('')}</div><div class="acts"><button class="btn" data-s="${p.id}" data-l aria-pressed="${on(p)}">${on(p)?'Saved':'Save this idea'}</button><a class="btn b" href="#lien-he">Ask about this idea</a></div><div class="pk-n"><p>Similar ideas</p><div>${gan.map(q=>`<a href="#pin-${q.id}" aria-label="${E(q.t)}"><img src="nho/ys-${q.id}.jpg" alt="" loading="lazy"></a>`).join('')}</div></div>`;
+ $('pin').hidden=false;$('pin').scrollTop=0;$('pin').focus({preventScroll:true})}
+function hidePk(){pk=null;$('pin').hidden=true;$('pin').innerHTML='';if(opener&&opener.isConnected)opener.focus({preventScroll:true});opener=null}
+function closePk(){if(!pk)return;hidePk();try{history.replaceState(null,'','#'+(bh||'dau-trang'))}catch{}dispatchEvent(new Event('doihash'))}
 function render(){
- const p=view.startsWith('pin-')&&by[view.slice(4)],sv=view==='da-luu';
- const wd=DC.find(d=>d.id===view),pf=view==='portfolio';$('home').hidden=$('more').hidden=!!p||sv||wd||pf;$('v-pf').hidden=!pf;document.querySelector('.top .logo img').src='logo/'+(p||sv?'vang':wd||pf?'xanh':'tim')+'.svg';$('v-dc').hidden=$('kt').hidden=!wd;if(wd)dam(wd);$('dao').hidden=view!=='yen-son';$('wall').hidden=!(p||sv||wd);$('pin').hidden=!p;$('hd').hidden=!(p||sv);empty();
- if(p){$('hd').textContent='Similar ideas';
-  const sc=q=>(q.i!=null&&q.i===p.i?9:0)+q.tags.filter(t=>p.tags.includes(t)).length*2;
-  list=A.filter(q=>q!==p).map(q=>[sc(q),q]).sort((a,b)=>b[0]-a[0]).slice(0,18).map(a=>a[1]);
-  $('pin').innerHTML=`<a class="back" href="#yen-son">← Yến & Sơn</a><div class="big${p.h>p.w?" v":""}"><div class="pic">${p.doodle?card(p):`<img src="anh/ys-${p.id}.jpg" alt="${E(p.t)}">`}</div><div class="txt"><p class="m">${E(p.m)}</p><h2>${E(p.t)}</h2><p>${E(p.n)}</p><div class="tg">${p.tags.filter(t=>t<6).map(t=>`<button data-g="${t}">${E(T[t])}</button>`).join('')}</div><div class="acts"><button class="btn" data-s="${p.id}" data-l aria-pressed="${on(p)}">${on(p)?'Saved':'Save this idea'}</button><a class="btn b" href="#lien-he">Ask about this idea</a></div></div></div>`;
- }else if(sv){$('hd').textContent='Your saved ideas';list=saved.map(i=>by[i]).reverse();
+ const sv=view==='da-luu';
+ const wd=DC.find(d=>d.id===view),pf=view==='portfolio';$('home').hidden=$('more').hidden=!!(sv||wd||pf);$('v-pf').hidden=!pf;document.querySelector('.top .logo img').src='logo/'+(sv?'vang':wd||pf?'xanh':'tim')+'.svg';$('v-dc').hidden=$('kt').hidden=!wd;if(wd)dam(wd);$('dao').hidden=view!=='yen-son';$('wall').hidden=!(sv||wd);$('hd').hidden=!sv;empty();
+ if(sv){$('hd').textContent='Your saved ideas';list=saved.map(i=>by[i]).reverse();
   if(!list.length)empty('Nothing here yet. Save a photo to keep it.','<a class="btn" href="#yen-son">See the wedding</a>');
  }else if(wd){const w=plain($('q').value).split(/\s+/).filter(Boolean);
   list=(wd.o||A).filter(p=>(tag<0||p.tags.includes(tag))&&w.every(x=>p.x.includes(x)));
   if(!list.length)empty('No photos match.','<button class="btn" id="clr">See all</button>');
  }else list=[]
- draw();minis();const cu=view?(wd||p||pf?'#portfolio':''):'#dau-trang';document.querySelectorAll('.top nav a').forEach(a=>a.getAttribute('href')===cu?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
-const VW=h=>/^(pin-|da-luu$|portfolio$)/.test(h)||DC.some(d=>d.id===h)?h:'';
+ draw();minis();const cu=view?(wd||pf?'#portfolio':''):'#dau-trang';document.querySelectorAll('.top nav a').forEach(a=>a.getAttribute('href')===cu?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+const VW=h=>/^(da-luu$|portfolio$)/.test(h)||DC.some(d=>d.id===h)?h:'';
+let lastH='';
 function toSec(h){const v=h==='dao'?'yen-son':'';if(view!==v){view=v;render()}$(h).scrollIntoView()}
-function go(){const h=location.hash.slice(1);if(h==='lien-he'){$('lien-he').scrollIntoView();return}
+function go(){const h=location.hash.slice(1),im=h.startsWith('pin-')&&by[h.slice(4)];
+ if(im){if(!pk)bh=lastH;peek(im);return}
+ lastH=h;if(pk){hidePk();if(h===bh)return}
+ if(h==='lien-he'){$('lien-he').scrollIntoView();return}
  if(SEC.includes(h)){toSec(h);return}
- const to=VW(h),was=view;if(was==='yen-son'&&to!==was)homeY=scrollY;view=to;render();scrollTo(0,to==='yen-son'&&(was.startsWith('pin-')||was==='da-luu')?homeY:0)}
+ const to=VW(h),was=view;if(was==='yen-son'&&to!==was)homeY=scrollY;view=to;render();scrollTo(0,to==='yen-son'&&was==='da-luu'?homeY:0)}
 document.addEventListener('click',e=>{
  const s=e.target.closest('[data-s]'),t=e.target.closest('[data-t]'),g=e.target.closest('[data-g]');
  if(s){const i=s.dataset.s;saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];try{localStorage.setItem('nm-luu',JSON.stringify(saved))}catch{}
-  if(view==='da-luu')render();else{document.querySelectorAll(`[data-s="${i}"]`).forEach(b=>{b.setAttribute('aria-pressed',on(by[i]));if('l' in b.dataset)b.textContent=on(by[i])?'Saved':'Save this idea'});minis()}}
+  if(view==='da-luu')render();{document.querySelectorAll(`[data-s="${i}"]`).forEach(b=>{b.setAttribute('aria-pressed',on(by[i]));if('l' in b.dataset)b.textContent=on(by[i])?'Saved':'Save this idea'});minis()}}
  if(t){tag=+t.dataset.t;document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b===t));render()}
- if(g){tag=+g.dataset.g;$('q').value='';chips();homeY=0;location.hash='yen-son'}
- const dl=e.target.closest('a[href^="#"]');if(dl&&!('c' in dl.dataset)&&DC.some(d=>'#'+d.id===dl.getAttribute('href'))&&!view.startsWith('pin-')&&view!=='da-luu'){tag=-1;$('q').value='';chips()}
+ if(g){tag=+g.dataset.g;$('q').value='';chips();homeY=0;closePk();if(view==='yen-son'){render();$('chips').scrollIntoView({block:'center'})}else location.hash='yen-son'}
+ const k=e.target.closest('[data-pk]');if(k&&pk){const d=+k.dataset.pk;if(!d)closePk();else{const l=list.filter(p=>!p.slot),a=l.includes(pk)?l:A;location.hash='pin-'+a[(a.indexOf(pk)+d+a.length)%a.length].id}}
+ const dl=e.target.closest('a[href^="#"]');if(dl&&!('c' in dl.dataset)&&DC.some(d=>'#'+d.id===dl.getAttribute('href'))&&view!=='da-luu'){tag=-1;$('q').value='';chips()}
  const c=e.target.closest('[data-c]');if(c){tag=+c.dataset.c;$('q').value='';chips()}
  if(e.target.id==='clr'){tag=-1;$('q').value='';chips();render()}
  const l=e.target.closest('a[href^="#"]'),lh=l&&l.getAttribute('href');
@@ -340,7 +347,7 @@ document.addEventListener('click',e=>{
  if(e.target.id==='them'){lim=99;draw()}
 });
 $('q').addEventListener('input',()=>{render()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&(view.startsWith('pin-')||view==='da-luu'))location.hash='yen-son'});
+addEventListener('keydown',e=>{if(pk){if(e.key==='Escape')closePk();else if(/^Arrow(Left|Right)$/.test(e.key)&&!/INPUT|TEXTAREA/.test(e.target.tagName)){const b=$('pin').querySelector(`[data-pk="${e.key==='ArrowLeft'?-1:1}"]`);b&&b.click()}}else if(e.key==='Escape'&&view==='da-luu')location.hash='yen-son'});
 $('form').addEventListener('submit',async e=>{e.preventDefault();const v=i=>$(i).value.trim(),g=['f-g1','f-g2','f-g3'].filter(i=>$(i).checked).map(i=>$(i).value).join(', ');
  const m=['Hello chez nous,',v('f-ten')&&`We are ${v('f-ten')}.`,v('f-ngay')&&`Planned date: ${v('f-ngay')}`,v('f-noi')&&`Where: ${v('f-noi')}`,v('f-khach')&&`Guests: ${v('f-khach')}`,v('f-ngansach')&&`Budget: ${v('f-ngansach')}`,g&&`Help with: ${g}`,v('f-loi'),v('f-lienlac')&&`Contact: ${v('f-lienlac')}`,saved.length&&'Ideas we love:\n'+saved.map(i=>'- '+by[i].t).join('\n')].filter(Boolean).join('\n');
  $('out').value=m;$('out').hidden=false;
@@ -348,8 +355,8 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();const v=i=>$(i)
  try{await navigator.clipboard.writeText(m);$('ok').textContent='Copied.'+to}catch{$('out').select();$('ok').textContent='Select and copy the message below.'+to}});
 const ro=new ResizeObserver(()=>{if(nc()!==cols)draw()});
 {const sw=e=>{const a=e.target.closest('[data-a]');if(a)$('sva').querySelectorAll('img').forEach(i=>i.classList.toggle('on',i.dataset.i===a.dataset.a))};$('svl').addEventListener('pointerover',sw);$('svl').addEventListener('focusin',sw)}
-{const a=document.querySelector('.nn'),b=a.getAttribute('href'),f=()=>a.setAttribute('href',b+location.hash);f();addEventListener('hashchange',f)}
-chips();view=VW(location.hash.slice(1));render();ro.observe($('wall'));if(SEC.includes(location.hash.slice(1)))toSec(location.hash.slice(1));addEventListener('hashchange',go);
+{const a=document.querySelector('.nn'),b=a.getAttribute('href'),f=()=>a.setAttribute('href',b+location.hash);f();addEventListener('hashchange',f);addEventListener('doihash',f)}
+chips();const h0=location.hash.slice(1),i0=h0.startsWith('pin-')&&by[h0.slice(4)];lastH=bh=i0?'yen-son':h0;view=VW(lastH);render();if(i0)peek(i0);ro.observe($('wall'));if(SEC.includes(location.hash.slice(1)))toSec(location.hash.slice(1));addEventListener('hashchange',go);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
