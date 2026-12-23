@@ -258,6 +258,9 @@ body .sheet{width:min(660px,56vw);padding:18px;display:flex;flex-direction:colum
 .sheet .see{flex:none;margin-top:14px}.sheet .see button{font-size:14px;padding:4px 10px;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.see span{overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1100px),(max-height:620px){.sheet .tags{display:none}.sheet .desc{font-size:16px;line-height:1.55;margin-bottom:0}}
 @media(max-width:760px){body .sheet{width:auto;padding:14px;max-height:70vh;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.s2{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:14px}.s-a .gal{gap:4px}.sheet .plq h2{font-size:25px!important}.sheet .plq .sec,.sheet .tags{display:none}.sheet .desc{font-size:15px;line-height:1.5;margin:4px 0 0}.sheet .see{margin-top:12px}}
+/* Đổi đám cưới: chỉ hiện khi có từ hai đám cưới trở lên */
+.bar .seg:not([hidden]){display:flex;flex-wrap:nowrap;width:max-content;max-width:min(520px,100%);overflow-x:auto;scrollbar-width:none;background:var(--paper);border:1px solid var(--ink);padding:0}.seg button{flex:none;font-size:14px;letter-spacing:0;padding:0 14px;min-height:40px;color:var(--ink);white-space:nowrap}.seg button+button{border-left:1px solid var(--ink)}.seg button[aria-pressed=true]{background:#ff888c;color:#171412}.seg button:focus-visible{outline:2px solid #171412;outline-offset:-4px}
+@media(max-width:760px){.mid .seg:not([hidden]){width:100%;max-width:none}.seg button{flex:1 0 auto}}
 /* Mọi điểm mở ra cùng một khung, cùng một ô ảnh */
 body .sheet{height:min(480px,calc(100% - 100px));max-height:none}.sheet .s-a .to{flex:1 1 0;height:0;object-fit:cover;object-position:50% 30%}.s-b{min-height:0;overflow:auto;margin-left:-20px;padding-left:20px;scrollbar-width:thin}
 @media(max-width:760px){body .sheet{height:min(400px,70vh);max-height:none}.s2{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}.sheet .s-a .to{flex:none;height:auto;aspect-ratio:3/4}.s-b{margin-left:-12px;padding-left:12px}}
@@ -328,6 +331,9 @@ W[0].sp=[
  {g:2,t:'Songs for the <b>parents</b>',s:'Songs for the parents',h:11+58/60,p:AN.v[5],tags:['Violin and band','The groom sings','Set list'],n:'The violin and the band play two songs for the parents, then the groom takes the mic for a song of his own.'},
  {g:2,t:'The <b>after-party</b>',s:'After-party',h:12+8/60,p:AN.v[6],tags:['Live band','Dancers','Thank-you cards'],n:'The band opens the after-party with five lively songs. Guests leave with thank-you cards, and leftover food is boxed up to take home.'}
 ];
+/* Thêm đám cưới mới: W.push({name:'A & B',ma:'ab',ph:1,env:'forest',date:'A & B, 01/01/2027',pal:W[0].pal,gr:[{n,sub} x3],sp:[{g,t,s,h,tags,n} ...]});
+   Ảnh: anh/ab-00-1.jpg ... và nho/ab-00-1.jpg ... Mục đổi đám cưới tự hiện. Bỏ p thì dùng vị trí của Yến & Sơn. */
+W.forEach(w=>w.sp&&w.sp.forEach((s,i)=>{s.p=s.p||W[0].sp[Math.min(i,W[0].sp.length-1)].p}));
 let SP=W[0].sp,GR=W[0].gr;
 const note=i=>SP[i].n||W[sel].notes[SP[i].vi];
 
@@ -528,7 +534,7 @@ addEventListener('pointerdown',e=>{if(!$('ctxm').hidden&&!$('ctxm').contains(e.t
  $('gzin').onclick=()=>vhT=clamp(vhT/1.25,VMIN,VMAX);$('gzout').onclick=()=>vhT=clamp(vhT*1.25,VMIN,VMAX)}
 
 // ---------- selection: a sign or a card flies there and shows the bubble; Open shows the full story ----------
-let cur=-1,sel=0,open=false,timer=null,carLock=0;
+var bien;let cur=-1,sel=0,open=false,timer=null,carLock=0;
 function stopTarget(i,v){const s=SP[i],ppu=innerHeight/(v*vScale()),p=new T.Vector3(s.p[0],0,s.p[1]);
  if(open){if(innerWidth<=760)p.add(new T.Vector3(-Math.sin(azT),0,-Math.cos(azT)).multiplyScalar(-innerHeight*.2/(ppu*Math.max(.3,Math.sin(elT)))));
   else p.add(new T.Vector3(Math.cos(azT),0,-Math.sin(azT)).multiplyScalar(($('sheet').offsetWidth/2+8)/ppu))}
@@ -549,7 +555,7 @@ $('hint').textContent=matchMedia('(pointer:coarse)').matches?'Swipe sideways to 
 if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
 $('schb').onclick=()=>{const b=$('schb');b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')};
 $('schb').setAttribute('aria-expanded','false');
-function drawSeg(){$('seg').innerHTML=W.map((w,i)=>w.hide?'':`<button aria-pressed="${i===sel}" data-w="${i}">${w.label||w.name+' · '+ENVN[w.env]}</button>`).join('');$('meta').textContent=W[sel].date}
+function drawSeg(){$('seg').hidden=W.filter(w=>!w.hide).length<2;$('seg').innerHTML=W.map((w,i)=>w.hide?'':`<button aria-pressed="${i===sel}" data-w="${i}">${w.name}</button>`).join('');$('meta').textContent=W[sel].date}
 function drawSched(){$('schl').innerHTML=SP.map((s,i)=>(i===0||SP[i-1].g!==s.g?`<li class="sch-g"><b>${GR[s.g].n}</b><small>${GR[s.g].sub}</small></li>`:'')+`<li><button class="${i===cur?'on':''}" data-open="${i}"><time>${fmt(s.h)}</time><span>${s.s}</span><em>${i+1}</em></button></li>`).join('')}
 function drawList(){$('lgp').innerHTML=`<div class="lg-s"><h5>${W[sel].name}</h5></div>`+SP.map((s,i)=>`<button class="lg-stop${i===cur?' on':''}" data-sel="${i}"><i>${i+1}</i>${s.s}<small>${fmt(s.h)}</small></button>`).join('')}
 function drawSheet(){if(cur<0)return;const s=SP[cur],w=W[sel],pl=w.pal;
@@ -559,7 +565,8 @@ function drawSheet(){if(cur<0)return;const s=SP[cur],w=W[sel],pl=w.pal;
  <div class="see"><button id="pv">← <span>${SP[(cur+SP.length-1)%SP.length].s}</span></button><button id="nx"><span>${SP[(cur+1)%SP.length].s}</span> →</button></div>`}
 const onSel=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.open!=null){stop();go(+b.dataset.open,true)}else if(b.dataset.sel!=null){stop();select(+b.dataset.sel)}};
 $('schl').addEventListener('click',e=>{onSel(e);if(innerWidth<=760)$('schb').setAttribute('aria-expanded','false')});$('bub').addEventListener('click',onSel);$('lgp').addEventListener('click',onSel);
-$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.w;setPal(W[sel]);setEnv(W[sel].env);drawSeg();drawSched();SP=W[sel].sp||SP0;GR=W[sel].gr||GR0;stop();closeSheet();hideHv(true);cur=-1;makeSigns();markSigns();LIST=SP.flatMap((s,i)=>[0,1,2].map(k=>({i,k})));gMoment=-1;drawSched();if(!$('gv').hidden)drawGallery();$('bub').hidden=true;if($('gv').hidden)home()};
+function doiBien(){if(!bien)return;const m=bien.material;if(m.map)m.map.dispose();m.map=banTex(W[sel].name.toUpperCase());m.needsUpdate=true}
+$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.w;setPal(W[sel]);if(W[sel].env!==envName)setEnv(W[sel].env);doiBien();drawSeg();drawSched();SP=W[sel].sp||SP0;GR=W[sel].gr||GR0;stop();closeSheet();hideHv(true);cur=-1;makeSigns();markSigns();LIST=SP.flatMap((s,i)=>[0,1,2].map(k=>({i,k})));gMoment=-1;drawSched();if(!$('gv').hidden)drawGallery();$('bub').hidden=true;if($('gv').hidden)home()};
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();if(b.id==='sx'){closeSheet();select(cur,true)}if(b.id==='nx')go((cur+1)%SP.length,true);if(b.id==='pv')go((cur+SP.length-1)%SP.length,true)};
 $('play').onclick=play;
 const tab=p=>{$('legend').classList.remove('closed');$('lgx').textContent='–';document.querySelectorAll('.lg-t').forEach(t=>{const on=t.dataset.p===p;t.setAttribute('aria-selected',on);$(t.dataset.p).hidden=!on})};
@@ -572,7 +579,7 @@ $('mall').onclick=menuGo(home);$('mlist').onclick=menuGo(()=>{$('schb').setAttri
 
 // ---------- photos: gallery view and full-screen viewer ----------
 const NPH=3;let LIST=SP.flatMap((s,i)=>[0,1,2].map(k=>({i,k})));
-const phSrc=(i,k,big)=>`${big?'anh':'nho'}/ys-${String(i).padStart(2,'0')}-${k+1}.jpg`;
+const phSrc=(i,k,big)=>`${big?'anh':'nho'}/${W[sel].ma||'ys'}-${String(i).padStart(2,'0')}-${k+1}.jpg`;
 function phBg(w,i,k,fit){if(w.ph)return `#2a2321 url(${phSrc(i,k,fit==='contain')}) center/${fit||'cover'} no-repeat`;const p=w.pal,c=[[p.main,p.flower],[p.flower,p.acc],[p.acc,p.main]][k],a=[160,120,200][k]+i*12;return `linear-gradient(${a}deg,${hex(c[0])},${hex(c[1])})`}
 const phBtn=(i,k)=>`<button class="pb" data-ph="${i}-${k}" style="background:${phBg(W[sel],i,k)}" aria-label="Open photo ${k+1} of ${SP[i].s}">${W[sel].ph?'':`<span>photo ${k+1}</span>`}</button>`;
 let gMoment=-1,lbIdx=0;
@@ -815,7 +822,7 @@ road(-1);road(1);
  box(6.500,1.300,1.700,M(VN.red),-7.500,.75,15.500);for(let k=0;k<6;k++){hill(-10+k,15.500,.42,k).position.y=1.4;ball(.18,wine,-9.800+k,1.950,15.900)}
  person(4,16,VN.navy,Math.PI);person(-3.500,20,VN.red,Math.PI);person(4.200,22.500,0xe9cf92,Math.PI);person(-4,24,VN.navy,Math.PI);
  {const l=new T.PointLight(0xffd79a,.55,34,1.5);l.position.set(5,8,Z0+6);S.add(l)}
- plate(banTex('YẾN & SƠN'),5.200,1,0,8.950,Z1+.1)}
+ bien=plate(banTex(W[sel].name.toUpperCase()),5.200,1,0,8.950,Z1+.1)}
 // tall things between the camera and the island sink down so they never hide the venue
 function sinkTall(k){const cx=Math.sin(az),cz=Math.cos(az),se=Math.sin(el),ce=Math.max(.05,Math.cos(el));
  for(const g of tall){const gx=g.position.x,gz=g.position.z;let I=ISL[0],bd=1e9;for(const J of ISL){const q=(gx-J.x)**2+(gz-J.z)**2;if(q<bd){bd=q;I=J}}const d=(gx-I.x)*cx+(gz-I.z)*cz-g.userData.r;const t=d<=0?1:clamp((d-I.h-2)*se/(g.userData.h*ce),.12,1);g.scale.y+=(t-g.scale.y)*k}}
