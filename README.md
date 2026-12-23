@@ -1,7 +1,8 @@
-# chez nous, bản đồ ngày cưới
+# chez nous, wedding planner
 
-Bản đồ 3D portfolio wedding planner theo nhận diện "chez nous": đám cưới Yến & Sơn ở Hà Nội, 13 điểm dừng với ảnh thật.
+Website wedding planner theo nhận diện "chez nous".
 
-- `index.html`: bản đồ
-- `ys/`: ảnh lớn, `nho/`: ảnh nhỏ (đã được cô dâu chú rể đồng ý chia sẻ)
+- `index.html`: landing page, danh sách đám cưới, trang Yến & Sơn với gallery
+- `ban-do.html`: bản đồ 3D ngày cưới, 13 điểm dừng
+- `anh/`: ảnh lớn, `nho/`: ảnh nhỏ (đã được cô dâu chú rể đồng ý chia sẻ)
 - `logo/`, `font/`: logo và phông chữ
