@@ -168,16 +168,12 @@ form input,form textarea{width:100%;min-height:46px;padding:8px 0;border:0;borde
 fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 26px}legend{padding:0;font-size:14px}fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}form fieldset input{width:20px;min-height:20px;height:20px;padding:0;accent-color:#ff888c}
 #ok{margin-top:14px;min-height:26px}
 footer{padding:34px var(--g) 44px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 40px;justify-content:space-between;color:var(--mut);font-size:14px}footer .ngu img{width:150px;height:134px}footer p{max-width:44ch}footer .fn{display:flex;flex-wrap:wrap;gap:0 24px;color:var(--ink)}
+.tf{background:#fff;color:#171412;color-scheme:light;padding:clamp(18px,2.4vw,34px);border-radius:18px;align-self:start}.tf iframe{display:block;border:0;width:100%}.tf p{margin-top:12px;font-size:14px}
 @media(max-width:760px){.lh{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="lien-he"><div class="hv" aria-hidden="true"><svg class="sao" style="left:42%;top:8%;width:54px;height:54px;color:#fff"><use href="#o-sp"/></svg><svg class="sao" style="left:46%;top:26%;width:24px;height:24px;color:var(--vang)"><use href="#o-sp"/></svg><svg class="sao" style="left:43%;top:50%;width:34px;height:34px;color:var(--vang)"><use href="#o-sp"/></svg><svg class="sao" style="left:20%;top:88%;width:30px;height:30px;color:#fff"><use href="#o-sp"/></svg><svg class="sao" style="left:33%;top:74%;width:46px;height:46px;color:#fff"><use href="#o-sp"/></svg><svg class="sao" style="left:46%;top:88%;width:22px;height:22px;color:var(--vang)"><use href="#o-sp"/></svg><svg class="sao" style="left:80%;top:92%;width:34px;height:34px;color:#fff"><use href="#o-sp"/></svg><svg class="sao" style="left:93%;top:88%;width:22px;height:22px;color:var(--vang)"><use href="#o-sp"/></svg></div><div class="lh"><div><h2>Tell me about your wedding</h2>
- <p>Fill in a few lines and I will write up a message with the ideas you saved. Just copy it and send it over.</p><div class="mini" id="mini"></div><img class="ngu2" src="logo/ngu.svg" width="180" height="163" alt="" loading="lazy"></div>
- <form id="form"><label>Your names<input id="f-ten" autocomplete="off"></label><label>Phone, WhatsApp, Zalo or email<input id="f-lienlac" autocomplete="off"></label>
- <label>Planned date<input id="f-ngay" placeholder="next November"></label><label>Where<input id="f-noi" placeholder="Hanoi, home and restaurant"></label>
- <label>Guests<input id="f-khach" placeholder="around 150"></label><label>Budget<input id="f-ngansach" placeholder="not sure yet is fine"></label>
- <fieldset class="f"><legend>What would you like help with?</legend><label><input type="checkbox" id="f-g1" value="Full planning">Full planning</label><label><input type="checkbox" id="f-g2" value="On-the-day coordination">On-the-day coordination</label><label><input type="checkbox" id="f-g3" value="Ceremony advice">Ceremony advice</label></fieldset>
- <label class="f">What kind of wedding are you hoping for?<textarea id="f-loi" rows="4"></textarea></label>
- <div class="f"><button class="btn">Copy the message</button><p id="ok" role="status"></p><textarea id="out" class="f" rows="7" readonly hidden aria-label="Your message"></textarea></div></form></div></section>
+ <p>Fill in a few lines and press Send. The ideas you saved are sent along, and I will get back to you by message. The form is in Vietnamese and French; you can answer in English.</p><div class="mini" id="mini"></div><img class="ngu2" src="logo/ngu.svg" width="180" height="163" alt="" loading="lazy"></div>
+ <div class="tf"><iframe id="tally" title="chez nous contact form" width="100%" height="410"></iframe><p><a class="lk tr" id="tally-a" href="https://tally.so/r/2jNpZA?nguon=cheznous" target="_blank" rel="noopener">Open the form on its own page</a></p></div></div></section>
 <div class="ke-cho cuoi"><img class="om" src="logo/om.svg" width="160" height="144" alt="" loading="lazy"></div>
 <div class="ba-chu" aria-hidden="true"><svg style="color:#bddbff"><use href="#wm"/></svg><svg style="color:#ffde59"><use href="#wm"/></svg><svg style="color:#f9b4cd"><use href="#wm"/></svg></div>
 <footer><nav class="nav fn" aria-label="Footer"><a href="#dau-trang">Home</a><a href="#portfolio">Weddings</a><a href="#dich-vu">Services</a><a href="#quy-trinh">How it works</a><a href="#ve-chez-nous">About</a><a href="#lien-he">Contact</a></nav></footer>
@@ -239,7 +235,6 @@ a.lk,.tg button,.xem a{text-decoration-color:var(--hong)!important;text-decorati
 <script>
 {
 // Điền email, Instagram hoặc số Zalo ở đây, ví dụ: 'Instagram @tencuaban'
-const CONTACT='';
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const plain=s=>s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const T=['Engagement','Procession','Reception','Décor','Áo dài & gowns','Family','Tips & services'];
@@ -307,7 +302,7 @@ document.querySelectorAll('[data-map]').forEach(e=>mapIO.observe(e));
 const nc=()=>Math.max(2,Math.min(6,Math.floor($('wall').clientWidth/235)));
 function draw(){cols=nc();const c=Array.from({length:cols},()=>({h:0,a:[]}));list.slice(0,view==='yen-son'?lim:99).forEach(p=>{const m=c.reduce((a,b)=>b.h<a.h-.01?b:a);m.a.push(p);m.h+=p.doodle?p.r+.08:p.h/p.w+.08});$('wall').innerHTML=c.map(o=>`<div>${o.a.map(pin).join('')}</div>`).join('');$('xem').hidden=view!=='yen-son'||list.length<=lim}
 function chips(){$('chips').innerHTML=['All',...T.slice(0,6)].map((t,i)=>`<button data-t="${i-1}" aria-pressed="${tag===i-1}">${E(t)}</button>`).join('')}
-function minis(){document.querySelectorAll('.cnt').forEach(c=>c.textContent=saved.length);$('sv').hidden=!saved.length;$('mini').innerHTML=saved.filter(i=>!by[i].doodle).slice(0,10).map(i=>`<img src="nho/ys-${i}.jpg" alt="${E(by[i].t)}">`).join('')}
+function minis(){document.querySelectorAll('.cnt').forEach(c=>c.textContent=saved.length);$('sv').hidden=!saved.length;$('mini').innerHTML=saved.filter(i=>!by[i].doodle).slice(0,10).map(i=>`<img src="nho/ys-${i}.jpg" alt="${E(by[i].t)}">`).join('');tally()}
 function empty(t,b){$('none').hidden=!t;$('none').innerHTML=t?'<img class="dai" src="logo/dai.svg" width="331" height="99" alt="">'+`<p>${t}</p>${b}`:''}
 // Khung bên xem ảnh: pk = ảnh đang mở, bh = địa chỉ trang phía sau
 let pk=null,bh='',opener=null;
@@ -352,11 +347,14 @@ document.addEventListener('click',e=>{
 });
 $('q').addEventListener('input',()=>{render()});
 addEventListener('keydown',e=>{if(pk){if(e.key==='Escape')closePk();else if(/^Arrow(Left|Right)$/.test(e.key)&&!/INPUT|TEXTAREA/.test(e.target.tagName)){const b=$('pin').querySelector(`[data-pk="${e.key==='ArrowLeft'?-1:1}"]`);b&&b.click()}}else if(e.key==='Escape'&&view==='da-luu')location.hash='yen-son'});
-$('form').addEventListener('submit',async e=>{e.preventDefault();const v=i=>$(i).value.trim(),g=['f-g1','f-g2','f-g3'].filter(i=>$(i).checked).map(i=>$(i).value).join(', ');
- const m=['Hello chez nous,',v('f-ten')&&`We are ${v('f-ten')}.`,v('f-ngay')&&`Planned date: ${v('f-ngay')}`,v('f-noi')&&`Where: ${v('f-noi')}`,v('f-khach')&&`Guests: ${v('f-khach')}`,v('f-ngansach')&&`Budget: ${v('f-ngansach')}`,g&&`Help with: ${g}`,v('f-loi'),v('f-lienlac')&&`Contact: ${v('f-lienlac')}`,saved.length&&'Ideas we love:\n'+saved.map(i=>'- '+by[i].t).join('\n')].filter(Boolean).join('\n');
- $('out').value=m;$('out').hidden=false;
- const to=CONTACT?` Send it to ${CONTACT}.`:' Paste it into a message and send it.';
- try{await navigator.clipboard.writeText(m);$('ok').textContent='Copied.'+to}catch{$('out').select();$('ok').textContent='Select and copy the message below.'+to}});
+// Form Tally: gửi kèm nguồn và ý tưởng đã lưu; không tải lại khi khách đã bắt đầu điền
+let tfNear=false,tfBusy=false,tfQ='';
+function tally(){const y=saved.map(i=>by[i].t).join(', ').slice(0,1000),q='nguon=cheznous'+(y?'&y_tuong='+encodeURIComponent(y):'');
+ $('tally-a').href='https://tally.so/r/2jNpZA?'+q;
+ if(!tfNear||tfBusy||q===tfQ)return;tfQ=q;const f=$('tally');f.removeAttribute('src');f.dataset.tallySrc='https://tally.so/embed/2jNpZA?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&'+q;
+ if(window.Tally)Tally.loadEmbeds();else if(!$('tally-js')){const j=document.createElement('script');j.id='tally-js';j.src='https://tally.so/widgets/embed.js';j.onload=()=>Tally.loadEmbeds();j.onerror=()=>{f.src=f.dataset.tallySrc};document.head.append(j)}}
+addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===$('tally'))tfBusy=true}));
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();tfNear=true;tally()}},{rootMargin:'600px 0px'}).observe($('tally'));
 const ro=new ResizeObserver(()=>{if(nc()!==cols)draw()});
 {const sw=e=>{const a=e.target.closest('[data-a]');if(a)$('sva').querySelectorAll('img').forEach(i=>i.classList.toggle('on',i.dataset.i===a.dataset.a))};$('svl').addEventListener('pointerover',sw);$('svl').addEventListener('focusin',sw)}
 {const a=document.querySelector('.nn'),b=a.getAttribute('href'),f=()=>a.setAttribute('href',b+location.hash);f();addEventListener('hashchange',f);addEventListener('doihash',f)}
