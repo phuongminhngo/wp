@@ -878,7 +878,7 @@ const signK=()=>clamp(vh/VH0,.42,1);
 addEventListener('resize',()=>{size();if(cur>=0){const p=stopTarget(cur,vhT);tgtT.set(p.x,0,p.z)}});
 let last=performance.now();
 let vis=true,run=false;new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis&&!run&&ready){run=true;last=performance.now();requestAnimationFrame(loop)}}).observe(cv);let ready=false;
-function loop(now){if(!vis){run=false;return}run=ready=true;const dt=Math.min(.05,(now-last)/1000);last=now;const k=RM?1:Math.min(1,dt*4);
+function loop(now){const first=!ready;ready=true;if(!vis&&!first){run=false;return}run=true;const dt=Math.min(.05,(now-last)/1000);last=now;const k=RM?1:Math.min(1,dt*4);
  az+=(azT-az)*(RM?1:Math.min(1,dt*5));el+=(elT-el)*(RM?1:Math.min(1,dt*3));
  if(direct&&!ptrs.size){if(vel.length()<.05){vel.set(0,0,0);direct=false}else{panBy(vel.x*dt,vel.z*dt);vel.multiplyScalar(Math.exp(-4.5*dt))}}
  if(!direct){if(Math.abs(vhT-vh)>.002){vh+=(vhT-vh)*k;size()}tgt.lerp(tgtT,k)}
