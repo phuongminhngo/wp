@@ -348,7 +348,7 @@ const BD={1:{img:'anh/ban-do.jpg',alt:"Bản đồ 3D: nhà gái, sảnh tiệc 
 function nap(e,n){if(e.dataset.m==n)return;e.dataset.m=n;const i=e.querySelector('img'),f=e.querySelector('iframe');i.src=BD[n].img;i.alt=BD[n].alt;if(f)f.remove();mapIO.unobserve(e);mapIO.observe(e)}
 document.querySelector('.bd-ch').addEventListener('click',e=>{const b=e.target.closest('[data-bd]');if(!b)return;const n=b.dataset.bd;document.querySelectorAll('[data-bd]').forEach(c=>c.setAttribute('aria-pressed',c===b));$('maps').querySelector('p').textContent=BD[n].p;nap($('maps').querySelector('[data-map]'),n)});
 // Bản đồ 3D tự tải khi cuộn tới gần
-const mapIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;mapIO.unobserve(e.target);const f=document.createElement('iframe');f.title='Bản đồ 3D một ngày cưới';f.onload=()=>setTimeout(()=>f.classList.add('on'),500);f.src='ban-do.html?v='+(Date.now()/6e4|0)+'#nhung'+(e.target.dataset.m==2?'2':'');e.target.append(f)}),{rootMargin:'350px 0px'});
+const mapIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;mapIO.unobserve(e.target);const f=document.createElement('iframe');f.title='Bản đồ 3D một ngày cưới';f.onload=()=>setTimeout(()=>f.classList.add('on'),500);f.src='ban-do.html?v=1224b'+(Date.now()/6e4|0)+'#nhung'+(e.target.dataset.m==2?'2':'');e.target.append(f)}),{rootMargin:'350px 0px'});
 document.querySelectorAll('[data-map]').forEach(e=>mapIO.observe(e));
 const nc=()=>Math.max(2,Math.min(6,Math.floor($('wall').clientWidth/235)));
 // Xếp ảnh thành cột, cân cho đáy các cột bằng nhau. Chỉ khi cân không nổi mới bớt vài ảnh cuối
