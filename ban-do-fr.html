@@ -74,7 +74,7 @@ button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 </style>
 <div class="bar">
   <a class="logo" href="fr.html" target="_top" aria-label="chez nous, retour au site"><img src="logo/tim.svg" width="200" height="189" alt=""></a>
-  <div class="mid"><div class="seg" id="seg" role="group" aria-label="Choisir un mariage"></div><div class="sch" id="sch"><button class="sch-h" id="schb" aria-expanded="true" aria-controls="schl"><b>Programme</b><small id="meta"></small><i aria-hidden="true">▾</i></button><ol class="sch-l" id="schl"></ol></div></div>
+  <div class="mid"><div class="dam" role="group" aria-label="Choisir un mariage"><button data-dam="1" aria-pressed="false">Le mariage à la lune</button><button data-dam="2" aria-pressed="false">Le mariage sur l’île</button></div><div class="seg" id="seg" role="group" aria-label="Choisir un mariage"></div><div class="sch" id="sch"><button class="sch-h" id="schb" aria-expanded="true" aria-controls="schl"><b>Programme</b><small id="meta"></small><i aria-hidden="true">▾</i></button><ol class="sch-l" id="schl"></ol></div></div>
   <div class="bar-r"><span class="clk" id="clk">15:00</span><button class="play" id="play" aria-label="Lire la journée"><span class="lbl">Lire la journée</span></button><button class="vw" id="bview" aria-label="Voir les photos">Photos</button><button class="ib" id="bmenu" aria-label="Menu" aria-expanded="false">⋯</button></div>
   <div class="menu" id="menu" hidden><button class="mi" id="mall">Vue d’ensemble</button><button class="mi" id="mgal">Photos</button><button class="mi" id="mlist">Programme</button><button class="mi" id="mhelp">Commandes</button></div>
 </div>
@@ -396,10 +396,11 @@ function markSigns(){signs.forEach((s,i)=>{s.material.map=i===cur?onTex[i]:offTe
 let offTex,onTex;
 
 // ---------- sky and time of day ----------
+const H0=D2?18:15;
 const KEY=[
  {h:8,g:['#bddbff','#e8f0fc','#ffffff'],hc:0xf4f0ff,hi:.6,dc:0xfff4e6,di:.95},
  {h:14,g:['#f6cfde','#fdf0dc','#ffffff'],hc:0xf6f1ee,hi:.55,dc:0xfff1e6,di:.85},
- {h:18.5,g:['#b0679a','#f08a6c','#ffc58a'],hc:0xf2c0b8,hi:.45,dc:0xffb27a,di:.7},
+ D2?{h:18,g:['#7c6bb8','#e58fb0','#ffc9a8'],hc:0xe6d2ff,hi:.66,dc:0xffb08c,di:.62}:{h:18.5,g:['#b0679a','#f08a6c','#ffc58a'],hc:0xf2c0b8,hi:.45,dc:0xffb27a,di:.7},
  {h:21,g:['#0b1030','#1f2557','#463c78'],hc:0x9aa0d8,hi:.42,dc:0x9aa8ff,di:.2}];
 const C=(a,b,t)=>new T.Color(a).lerp(new T.Color(b),t);
 const css=c=>'#'+c.getHexString();
@@ -407,7 +408,7 @@ function sky(h){let a=KEY[0],b=KEY[0],t=0;
  if(h>=KEY[3].h){a=b=KEY[3]}else for(let i=0;i<3;i++)if(h>=KEY[i].h&&h<KEY[i+1].h){a=KEY[i];b=KEY[i+1];t=(h-a.h)/(b.h-a.h)}
  $('stage').style.background=`linear-gradient(180deg,${a.g.map((c,k)=>css(C(c,b.g[k],t))+' '+[0,9,20][k]+'%').join(',')})`;
  hemi.color.copy(C(a.hc,b.hc,t));hemi.intensity=a.hi+(b.hi-a.hi)*t;sun.color.copy(C(a.dc,b.dc,t));sun.intensity=a.di+(b.di-a.di)*t;
- S.fog.color.copy(C(a.g[2],b.g[2],t));const n=Math.max(0,Math.min(1,(h-18.8)/2));NIGHT=n;$('stars').style.opacity=n;
+ S.fog.color.copy(C(a.g[2],b.g[2],t));const n=Math.max(0,Math.min(1,(h-(D2?16.9:18.8))/2));NIGHT=n;$('stars').style.opacity=n;
  const p=Math.max(0,Math.min(1,(h-7)/13)),sx=10+p*76,sy=4+Math.pow(Math.abs(p-.45)*2,2)*8;
  $('glow').style.background=n>.5?`radial-gradient(circle at 30% 6%,#fffbe8 0,#fff4cf 1.1%,rgba(255,240,200,.22) 1.8%,rgba(0,0,0,0) 3.6%)`:`radial-gradient(circle at ${100-sx}% ${sy}%,#fffaf0 0,#fff1e0 2.5%,rgba(255,240,225,.45) 6%,rgba(255,240,225,0) 13%)`;
  const a2=Math.PI*p;sun.position.set(-Math.cos(a2)*60,Math.max(16,Math.sin(a2)*72),40);
@@ -419,8 +420,8 @@ function sky(h){let a=KEY[0],b=KEY[0],t=0;
 // 1 finger / mouse: drag to pan, fling to glide · double tap: zoom in · double tap + drag: zoom
 // 2 fingers: pinch to zoom, twist to turn, slide up/down together to tilt, quick two-finger tap: zoom out
 // mouse: wheel zooms at the cursor, right-drag (or Shift-drag) turns and tilts, right-click opens a menu
-const VHOME=innerWidth>760?Math.max(112,215/(innerWidth/innerHeight)):62,AZ0=.5,EL0=.62,ELMIN=.12,ELMAX=1.5,VH0=62,VMIN=9,VMAX=160;
-let az=AZ0,azT=AZ0,el=EL0,elT=EL0,vh=VHOME,vhT=VHOME,hr=15,hrT=15;
+const VHOME=innerWidth>760?Math.max(112,215/(innerWidth/innerHeight)):62,AZ0=.33,EL0=.33,ELMIN=.12,ELMAX=1.5,VH0=62,VMIN=9,VMAX=160;
+let az=AZ0,azT=AZ0,el=EL0,elT=EL0,vh=VHOME,vhT=VHOME,hr=H0,hrT=H0;
 const tgt=new T.Vector3(0,0,1),tgtT=tgt.clone(),vel=new T.Vector3();let direct=false,lastMove=0,flyT;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const asp=()=>innerWidth/innerHeight,vScale=()=>asp()<1?1.55:1;
@@ -552,7 +553,7 @@ function select(i,fromCar){cur=i;markSigns();if(!$('gv').hidden&&i>=0){gMoment=i
 function go(i,o,k=0){if(o){shot=k;hideGal();$('schb').setAttribute('aria-expanded','false');open=true;document.body.classList.add('sheet-on');$('sheet').classList.add('open')}select(i);if(o)drawSheet();hideHint()}
 function closeSheet(){open=false;document.body.classList.remove('sheet-on');$('sheet').classList.remove('open')}
 function homeP(){const p=new T.Vector3(0,0,1);if(innerWidth>900){const ppu=innerHeight/(VHOME*vScale());p.add(new T.Vector3(Math.sin(AZ0),0,Math.cos(AZ0)).multiplyScalar(-40/ppu))}return p}
-function home(){stop();select(-1);const p=homeP();flyTo(p.x,p.z,VHOME);north();hrT=15}
+function home(){stop();select(-1);const p=homeP();flyTo(p.x,p.z,VHOME);north();hrT=H0}
 function stop(){clearTimeout(timer);timer=null;$('play').innerHTML='<span class="lbl">Lire la journée</span>'}
 function play(){if(timer){stop();return}let i=0;$('play').innerHTML='<span class="lbl">Arrêter</span>';const step=()=>{go(i,true);i++;timer=i<SP.length?setTimeout(step,3800):null;if(!timer)$('play').innerHTML='<span class="lbl">Lire la journée</span>'};step()}
 // ---------- UI ----------
@@ -720,9 +721,7 @@ function setEnv(n){envName=n;ENV.children.slice().forEach(o=>{ENV.remove(o);o.tr
 const VN={red:0xfb8488,red2:0xd06f72,gold:0xe8b84a,tile:0xf0a29c,yellow:0xf0e4c4,brick:0xe2cfc0,skin:0xf1d3b8,hair:0x2a2321,white:0xfffaf2,navy:0x3a4a78,cream:0xf2e6c8,green:0x9bbd9f,green2:0xf3c6d6};
 const lant=new T.MeshStandardMaterial({color:VN.red,emissive:0xff5a4a,emissiveIntensity:.15,roughness:.5,flatShading:true});
 function cnvT(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;tx.anisotropy=4;return tx}
-// Chữ viết tay của logo: "with love" giữ nguyên nét font gốc; chữ chez nous dùng chính tệp logo
-const LOVE=['M287 -403H294Q294 -390 318 -382Q287 -315 287 -271L290 -261L273 -257V-254Q286 -252 294 -237Q289 -219 283 -219L287 -216V-212Q287 -173 270 -154L273 -150Q273 -133 242 -74Q242 -57 232 -57H214V-50H211Q183 -83 183 -112L187 -116V-119L162 -223L156 -261L162 -268L159 -271H149Q143 -271 124 -237Q142 -228 142 -209Q131 -209 131 -195L128 -192H124L128 -188V-181L114 -174L118 -171V-168L104 -150L107 -147V-143L104 -140L107 -136V-130L100 -123L104 -119V-116Q104 -109 90 -109L93 -105V-102L90 -91H93L97 -88Q97 -71 90 -71L93 -67V-60L90 -64H76L66 -57Q53 -57 45 -98H48L38 -133L41 -143L35 -150H38Q24 -194 7 -320L0 -344L3 -347H21Q28 -347 45 -275L38 -268Q52 -268 52 -254L48 -250V-247L66 -219L62 -216L69 -192H62V-188H73V-181L66 -174L69 -171V-168L66 -157H76Q97 -215 100 -257L107 -285L111 -289H114L118 -285V-289L111 -299Q121 -313 131 -368L145 -378Q159 -374 166 -361L162 -358L176 -354V-351L169 -340V-330Q176 -322 180 -295L176 -292L194 -271V-254L190 -250V-247Q195 -247 218 -178L214 -174V-171L218 -154L214 -140L221 -112H228Q242 -168 252 -254L249 -264L252 -268H256L252 -271V-275L256 -295L252 -306L263 -309V-327L266 -330V-333L263 -337L270 -344L263 -351Q263 -358 280 -358L277 -375L283 -382L280 -385V-396ZM390 -431Q412 -431 446 -380V-371Q460 -371 460 -361L446 -347L432 -357H413L408 -352H404L399 -357V-361L381 -352Q381 -366 362 -366Q362 -385 348 -385V-408Q360 -431 390 -431ZM455 -306H469L464 -236V-222L460 -217L469 -143H464L469 -138L464 -83V-69L455 -59L450 -64Q450 -56 427 -50L422 -55V-59L427 -64H432L427 -69V-83L432 -87L418 -110L427 -166L418 -175V-180L432 -222L427 -227V-231L432 -236L427 -254Q427 -287 455 -306ZM610 -460H613L619 -453V-407L616 -403L619 -392L616 -378L619 -367L616 -353Q623 -353 626 -331L619 -324Q629 -324 629 -310L714 -328L717 -324Q717 -331 792 -342L824 -338V-331Q824 -324 811 -324L808 -313L811 -310Q806 -303 769 -299L766 -295V-299L717 -288L714 -292Q686 -287 675 -274H671L658 -277Q642 -273 642 -267L652 -224H655L652 -220V-209L655 -213H658L678 -177V-173H671V-170Q681 -170 681 -155L678 -152Q685 -152 704 -130Q734 -112 762 -112H766Q794 -125 808 -163L844 -166L847 -163V-159L844 -155H840L844 -152V-148Q793 -87 756 -87L749 -80L743 -87L736 -80L727 -87L723 -84H714L694 -91L697 -94V-98H694L684 -94Q650 -135 610 -263L606 -267H603L538 -241V-245L506 -231L499 -241V-245Q499 -279 603 -310L597 -356V-378Q599 -460 610 -460ZM916 -475Q925 -473 933 -458L926 -352L919 -345V-342L923 -321L919 -310L923 -307V-303L916 -285L923 -261H919L923 -257V-240L916 -229L923 -222H919L923 -212Q966 -250 1014 -257Q1014 -247 1042 -247Q1067 -247 1109 -134L1116 -127L1112 -113L1116 -99V-96H1109V-92H1116L1105 -82H1098L1091 -89L1095 -92H1091L1088 -89H1084Q1084 -96 1074 -96L1081 -106H1074V-113H1081L1077 -117V-120L1081 -124V-127L1060 -131V-138H1070V-141Q1060 -141 1060 -148V-155L1063 -159V-162Q1052 -162 1028 -226L1011 -229H1007Q995 -229 982 -219L979 -222L940 -180L926 -113V-50H916L909 -57L912 -61Q891 -61 891 -71L895 -85L888 -124H891L884 -145L888 -155L881 -162L877 -243Q881 -346 891 -356V-387L898 -394L895 -398V-401Q901 -447 905 -447L902 -458Q908 -474 916 -475ZM1413 -577 1428 -549 1422 -540 1425 -535V-531Q1418 -443 1410 -443L1413 -438V-420L1410 -415L1413 -411V-406L1400 -355L1403 -337L1397 -249L1400 -216Q1394 -216 1388 -184L1391 -189H1394V-184L1391 -179L1397 -152L1385 -133L1400 -124Q1398 -50 1388 -50L1373 -64L1376 -96Q1348 -100 1348 -133L1345 -138V-142L1363 -341L1376 -406V-438L1385 -452L1382 -475Q1387 -475 1394 -535H1397L1394 -540V-545Q1394 -577 1413 -577ZM1507 -368Q1620 -368 1679 -222L1674 -217L1684 -185V-163Q1684 -90 1620 -55L1587 -50L1577 -61L1571 -55H1555L1501 -82L1490 -109V-115H1501V-120L1474 -152V-163L1480 -169V-174Q1465 -174 1458 -212H1463L1474 -222H1480V-228Q1458 -228 1458 -244L1463 -249V-255L1458 -260L1469 -271Q1469 -283 1490 -293Q1490 -309 1501 -309L1496 -336H1501L1496 -341V-357ZM1545 -321V-315H1557Q1557 -294 1533 -273Q1533 -261 1509 -261L1497 -249L1503 -243V-237L1491 -225Q1516 -94 1581 -94H1593Q1640 -116 1640 -148L1634 -154V-160L1646 -195Q1633 -195 1628 -255L1563 -315L1569 -321ZM1735 -394 1744 -386V-381L1756 -313V-309L1752 -305V-301Q1763 -301 1778 -182Q1799 -140 1799 -105H1807Q1840 -186 1867 -186L1858 -194Q1905 -269 1948 -305H1969L1973 -284Q1948 -278 1948 -271H1952Q1941 -241 1918 -241L1922 -237Q1919 -182 1897 -182L1901 -177V-173L1892 -156L1888 -160H1884L1880 -156L1884 -152V-143Q1867 -143 1867 -118L1812 -58L1803 -50H1786Q1780 -50 1756 -126L1752 -131L1761 -156Q1744 -156 1744 -169V-177Q1744 -225 1731 -262L1735 -279L1727 -288L1731 -292V-296L1714 -356Q1714 -382 1735 -394ZM2116 -368Q2229 -350 2229 -308L2232 -272Q2225 -225 2205 -225L2208 -222V-219L2188 -207Q2149 -210 2149 -216L2146 -213L2104 -219L2101 -216L2098 -219V-222L2077 -219H2054Q2048 -219 2048 -228H2045V-219L2054 -189V-186L2048 -177Q2060 -177 2060 -150Q2068 -149 2086 -106Q2132 -61 2158 -61Q2186 -61 2220 -103L2235 -108L2244 -106L2247 -108H2250L2265 -106Q2218 -40 2146 -40H2143L2110 -49L2101 -46Q2024 -95 2024 -132Q2018 -132 2018 -144H2021L2003 -225L2006 -228H2009L2003 -245L2006 -248H2009L2006 -251V-260L2021 -275L2018 -278V-296H2027L2024 -299V-311L2048 -341Q2060 -341 2060 -350L2063 -347H2069V-350L2066 -359H2069Q2088 -368 2116 -368ZM2039 -263 2042 -260V-257L2039 -254L2045 -248V-245H2039V-237L2042 -234V-231L2063 -242H2071L2074 -239L2077 -242H2086L2089 -239L2092 -242H2098L2101 -239L2104 -242L2119 -239H2143L2179 -237L2197 -266V-269L2194 -266H2191L2188 -269Q2190 -287 2200 -287Q2194 -335 2155 -335Q2125 -339 2125 -344Q2072 -344 2057 -299Q2051 -263 2039 -263Z',[0, -577, 2265, -40]];
-function tay(x,cx,cy,cao,mau){const[d,[x0,y0,x1,y1]]=LOVE,s=cao/(y1-y0);x.save();x.translate(cx,cy);x.scale(s,s);x.translate(-(x0+x1)/2,-(y0+y1)/2);x.fillStyle=mau;x.fill(new Path2D(d));x.restore()}
+// Biển trên cổng dùng chính tệp logo
 function bienLogo(x,y,z,cao){const t=cnvT(800,756,()=>{}),i=new Image();i.onload=()=>{const c=t.image.getContext('2d');c.clearRect(0,0,800,756);c.drawImage(i,0,0,800,756);t.needsUpdate=true};i.src='logo/tim.svg';
  const m=new T.Mesh(new T.PlaneGeometry(cao*200/189,cao),new T.MeshStandardMaterial({map:t,roughness:.8,transparent:true,alphaTest:.4}));m.position.set(x,y,z);V.add(m);return m}
 const hyTex=cnvT(128,128,(x,w,h)=>{x.fillStyle='#ff888c';x.fillRect(0,0,w,h);x.fillStyle='#f8f8f5';x.translate(12,95);x.scale(.104,-.104);x.fill(new Path2D('M496 739H827L872 795Q872 795 886 784Q901 773 920 757Q939 741 955 726Q951 710 928 710H504ZM513 626H822L862 676Q862 676 876 666Q889 656 908 642Q926 627 941 612Q937 596 915 596H521ZM488 244H847L889 296Q889 296 902 286Q916 275 934 260Q952 246 966 232Q962 216 941 216H496ZM595 362Q630 348 648 332Q667 315 674 300Q680 284 677 272Q674 259 665 252Q656 245 644 246Q631 247 619 258Q617 282 606 310Q596 337 583 357ZM675 838 772 828Q771 819 764 812Q756 806 739 803V612H675ZM775 366 865 340Q862 332 853 326Q844 321 828 322Q814 302 795 278Q776 255 758 234H737Q746 261 756 299Q767 337 775 366ZM567 413H859V383H567ZM562 5H871V-25H562ZM539 537V566L605 537H858V508H600V370Q600 367 592 362Q585 358 573 354Q561 351 548 351H539ZM834 537H825L859 572L933 517Q929 512 919 506Q909 501 897 499V377Q897 374 888 369Q878 364 866 360Q854 357 844 357H834ZM540 158V187L606 158H872V129H601V-57Q601 -59 593 -64Q585 -69 574 -72Q562 -76 549 -76H540ZM834 158H825L858 194L934 138Q930 133 920 128Q909 122 896 120V-47Q896 -50 887 -54Q878 -59 866 -63Q854 -67 843 -67H834ZM46 737H382L427 793Q427 793 441 782Q455 771 474 755Q494 739 509 724Q505 708 484 708H54ZM66 626H373L414 676Q414 676 428 666Q441 656 460 642Q478 627 493 612Q489 596 467 596H74ZM40 244H396L437 295Q437 295 450 284Q463 274 481 260Q499 246 514 232Q510 216 488 216H48ZM156 362Q191 348 210 332Q228 315 234 300Q241 284 238 272Q235 259 226 252Q217 245 204 246Q191 247 179 258Q178 282 168 310Q157 337 144 357ZM241 838 337 829Q336 819 329 812Q322 806 305 803V612H241ZM334 364 424 337Q421 329 412 324Q402 318 386 318Q372 299 352 276Q333 253 313 232H293Q302 259 314 296Q326 334 334 364ZM131 413H416V383H131ZM126 7H432V-23H126ZM103 537V566L170 537H414V508H165V370Q165 367 157 362Q149 358 137 354Q125 351 112 351H103ZM386 537H377L410 572L484 517Q480 512 470 506Q460 501 447 499V377Q447 373 438 368Q429 364 418 360Q406 357 395 357H386ZM104 158V188L170 158H439V129H165V-57Q165 -59 158 -64Q150 -69 138 -72Q126 -76 113 -76H104ZM398 158H389L422 194L497 138Q493 133 482 128Q472 122 459 120V-47Q459 -50 450 -55Q441 -60 430 -64Q418 -67 407 -67H398Z'))});
@@ -938,7 +937,7 @@ const fadeM=(c,e=0)=>new T.MeshStandardMaterial({color:c,roughness:.95,flatShadi
 for(let i=0;i<54;i++){const g=new T.Group(),m=fadeM(0xffffff,.22),n=4+(cr()*4|0),s=2.4+cr()*3.6;
  for(let k=0;k<n;k++){const p=new T.Mesh(puffG,m),t=k/(n-1)-.5;p.position.set(t*s*2.8,(1-Math.abs(t)*1.7)*s*.45+cr()*s*.25,(cr()-.5)*s*1.1);
   p.scale.setScalar(s*(1.15-Math.abs(t)*.75)*(.8+cr()*.4));p.scale.y*=.72;p.renderOrder=6;g.add(p)}
- g.position.set((cr()*2-1)*CR,22+cr()*22,(cr()*2-1)*CR);g.rotation.y=(cr()-.5)*.5;g.userData={ms:[m],r:s*2.6,sp:.8+cr()*1.2,o:1};SKYG.add(g);clouds.push(g)}
+ g.position.set((cr()*2-1)*CR,22+cr()*22,(cr()*2-1)*CR);g.rotation.y=(cr()-.5)*.5;g.userData={ms:[m],r:s*2.6,sp:.8+cr()*1.2,o:0};SKYG.add(g);clouds.push(g)}
 [[0xf2b9cd,0xfffaf2],[0xbfd0d3,0xfffaf2],[0xbddbff,0xe9cf92],[0xe9cf92,0xfb8488],[0xbddbff,0xfffaf2]].forEach((c,i)=>{const g=new T.Group(),m1=fadeM(c[0],.08),m2=fadeM(c[1],.08),m3=fadeM(0x8a6440);
  const env=new T.Mesh(new T.SphereGeometry(3,10,8),m1);env.scale.y=1.12;env.position.y=6.2;g.add(env);
  const band=new T.Mesh(new T.CylinderGeometry(3.04,3.04,1.3,10,1,true),m2);band.position.y=6.2;g.add(band);
@@ -946,35 +945,22 @@ for(let i=0;i<54;i++){const g=new T.Group(),m=fadeM(0xffffff,.22),n=4+(cr()*4|0)
  const nk=new T.Mesh(new T.ConeGeometry(2.2,2.8,10),m1);nk.rotation.x=Math.PI;nk.position.y=3.2;g.add(nk);
  const bk=new T.Mesh(new T.BoxGeometry(1.1,.9,1.1),m3);bk.position.y=.45;g.add(bk);
  g.children.forEach(o=>o.renderOrder=6);
- g.userData={ms:[m1,m2,m3],r:5,a:i/5*6.283,R:62+i*22,h:28+i*3.5,sp:(.012+i*.004)*(i%2?1:-1),o:1};SKYG.add(g);balloons.push(g)});
-// Dải băng "with love" bay sau khinh khí cầu hồng, luôn quay mặt về người xem
-const BNG=(()=>{const W0=19,H0=4.9,g=new T.Group(),tx=cnvT(1024,264,(x,w,h)=>{x.fillStyle='#fffdf8';x.beginPath();x.moveTo(6,8);x.lineTo(w-6,8);x.lineTo(w-52,h/2);x.lineTo(w-6,h-8);x.lineTo(6,h-8);x.lineTo(52,h/2);x.closePath();x.fill();x.strokeStyle='#ff888c';x.lineWidth=9;x.stroke();tay(x,w/2,h/2,176,'#171412')});
- const m=new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,side:T.DoubleSide,fog:false}),p=new T.Mesh(new T.PlaneGeometry(W0,H0),m);p.renderOrder=7;g.add(p);
- const dm=new T.LineBasicMaterial({color:0x8a6440,transparent:true,fog:false}),dg=new T.BufferGeometry();dg.setAttribute('position',new T.BufferAttribute(new Float32Array(12),3));const d=new T.LineSegments(dg,dm);d.renderOrder=7;d.frustumCulled=false;g.add(d);
- SKYG.add(g);const u=balloons[0].userData;u.ms.push(m,dm);u.r=9;
- const r=new T.Vector3();let ben=0;
- return now=>{const b=balloons[0];r.set(1,0,0).applyQuaternion(cam.quaternion);const v=-(Math.sin(u.a)*r.x-Math.cos(u.a)*r.z)*u.sp,t=v>0?-1:1;ben=ben?ben+(t-ben)*.02:t;
-  g.position.copy(b.position);g.position.y+=3;g.quaternion.copy(cam.quaternion);p.position.x=ben*(W0/2+5.5);
-  p.rotation.z=RM?0:Math.sin(now/1100)*.035;
-  const e=p.position.x-Math.sign(ben)*(W0/2-1.2),q=dg.attributes.position.array;q.set([ben*.6,-1.6,0,e,H0/2-.6,0,ben*.6,-1.6,0,e,-H0/2+.6,0]);dg.attributes.position.needsUpdate=true;
-  m.color.setScalar(1-.32*NIGHT)}})();
+ g.userData={ms:[m1,m2,m3],r:5,a:i/5*6.283,R:62+i*22,h:28+i*3.5,sp:(.012+i*.004)*(i%2?1:-1),o:0};SKYG.add(g);balloons.push(g)});
 const birdG=new T.BoxGeometry(1.2,.07,.4),birdM=new T.MeshStandardMaterial({color:0x4a3b36,roughness:.8,flatShading:true});
 for(let f=0;f<5;f++){const fl=new T.Group(),bs=[];for(let b=0;b<5;b++){const bd=new T.Group(),side=b%2?1:-1,row=Math.ceil(b/2);bd.position.set(-row*2.2,(cr()-.5)*.6,side*row*1.6);
   [-1,1].forEach(sd=>{const pv=new T.Group(),w=new T.Mesh(birdG,birdM);w.position.z=sd*.6;w.rotation.y=Math.PI/2;pv.add(w);pv.userData.sd=sd;bd.add(pv)});
   bd.userData.ph=cr()*6;fl.add(bd);bs.push(bd)}
  fl.userData={bs,a:cr()*6.283,R:45+cr()*120,h:15+cr()*8,sp:(.05+cr()*.05)*(f%2?1:-1)};SKYG.add(fl);flocks.push(fl)}
-const _v=new T.Vector3(),_ic=new T.Vector3();
-function fadeFor(g,y){_v.set(g.position.x,y,g.position.z).project(cam);const dx=(_v.x-_ic.x)*cam.right,dy=(_v.y-_ic.y)*cam.top/Math.max(.4,Math.sin(el));
- const d=Math.hypot(dx,dy)-g.userData.r,R0=cur>=0?44:34;return d<R0?.14:d<R0+10?.14+(d-R0)/10*.86:1}
+const _v=new T.Vector3(),_is=ISL.map(()=>new T.Vector3());
+function fadeFor(g,y){_v.set(g.position.x,y,g.position.z).project(cam);const sy=cam.top/Math.max(.4,Math.sin(el)),R0=cur>=0?44:34;let d=1e9;_is.forEach((c,i)=>{d=Math.min(d,Math.hypot((_v.x-c.x)*cam.right,(_v.y-c.y)*sy)-g.userData.r+(i?6:0))});return d<R0?.14:d<R0+10?.14+(d-R0)/10*.86:1}
 let mkLast=-1;
-function skyLife(dt,now){_ic.set(0,0,0).project(cam);const wind=RM?0:dt*1.4,day=1-NIGHT;
+function skyLife(dt,now){_is.forEach((c,i)=>c.set(ISL[i].x,4,ISL[i].z).project(cam));const wind=RM?0:dt*1.4,day=1-NIGHT;
  const ccol=_c.setHex(0xffffff).lerp(new T.Color(0x7d82b8),NIGHT);
  for(const g of clouds){const u=g.userData;g.position.x+=u.sp*wind;g.position.z+=u.sp*wind*.35;
   if(g.position.x-tgt.x>CR)g.position.x-=2*CR;if(g.position.x-tgt.x<-CR)g.position.x+=2*CR;if(g.position.z-tgt.z>CR)g.position.z-=2*CR;if(g.position.z-tgt.z<-CR)g.position.z+=2*CR;
   u.o+=(fadeFor(g,g.position.y)-u.o)*Math.min(1,dt*5);const m=u.ms[0];m.opacity=u.o*.95;m.color.copy(ccol);m.emissive.copy(ccol);m.emissiveIntensity=.22*day;g.visible=u.o>.02}
  for(const g of balloons){const u=g.userData;if(!RM)u.a+=u.sp*dt;g.position.set(Math.cos(u.a)*u.R,u.h+Math.sin(now/1600+u.R)*1.2,Math.sin(u.a)*u.R);
   u.o+=(fadeFor(g,u.h+5)-u.o)*Math.min(1,dt*5);u.ms.forEach(m=>m.opacity=u.o)}
- BNG(now);
  for(const fl of flocks){const u=fl.userData;if(!RM)u.a+=u.sp*dt;fl.position.set(Math.cos(u.a)*u.R,u.h,Math.sin(u.a)*u.R);fl.rotation.y=-u.a+(u.sp>0?-Math.PI/2:Math.PI/2);fl.visible=NIGHT<.6;
   for(const b of u.bs){const fp=Math.sin(now/120+b.userData.ph)*.55;b.children.forEach(pv=>pv.rotation.x=pv.userData.sd*fp)}}
  birdM.color.setHex(envName==='beach'?0xffffff:0x4a3b36);
@@ -1010,5 +996,24 @@ const io=new IntersectionObserver(es=>{let n=0;for(const x of es){if(!x.isInters
  e.matches(ANH)?an(e,[{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:900,delay:t}):an(e,[{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],{duration:750,delay:t})}});
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(r=>{if(r.nodeType!==1)return;const S=ANH+','+CHU;if(r.matches(S))io.observe(r);r.querySelectorAll(S).forEach(e=>io.observe(e))}))).observe(document.body,{subtree:true,childList:true});
 }
+</script>
+<style id="dam-css">
+/* Hai nút chọn đám cưới nằm trong bản đồ */
+#bview,#bmenu{display:none!important}
+.bar .mid{flex-direction:row;align-items:flex-start;gap:8px}
+.dam{display:flex;flex:none;background:var(--paper);border:1px solid var(--ink);pointer-events:auto}
+.dam button{min-height:44px;padding:0 16px;border:0;background:none;color:var(--ink);font:500 14px/1.2 BVP,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.dam button+button{border-left:1px solid var(--ink)}.dam button:hover{background:#fdeceb}.dam button[aria-pressed=true]{background:var(--son,#ff888c)}
+.dam button:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
+body.mot .dam{display:none}
+@media(max-width:900px){.bar .mid{flex-wrap:wrap}.bar .sch{flex:1 1 240px;width:auto}.legend{top:calc(178px + env(safe-area-inset-top,0px))!important}}
+@media(max-width:620px){.dam{width:100%}.dam button{flex:1;padding:0 8px;white-space:normal}.legend{top:calc(232px + env(safe-area-inset-top,0px))!important}}
+</style>
+<script id="dam-js">
+// Đổi đám cưới: trong trang thì nhờ trang đổi bản đồ, mở riêng thì tự tải lại
+if(/^#nhungx/.test(location.hash))document.body.classList.add('mot');
+document.querySelector('.dam').onclick=e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;
+ if(/^#nhung/.test(location.hash)&&parent!==window)parent.postMessage({chezDam:b.dataset.dam},'*');else{history.replaceState(null,'',b.dataset.dam==='2'?'#2':location.pathname+location.search);location.reload()}};
+{const n=/2$/.test(location.hash)?'2':'1';document.querySelectorAll('.dam button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dam===n))}
 </script>
 </body></html>
