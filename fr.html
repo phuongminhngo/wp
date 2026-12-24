@@ -183,7 +183,7 @@ footer{padding:34px var(--g) 44px;display:flex;flex-wrap:wrap;align-items:center
 </style>
 <section id="contact"><div class="hv" aria-hidden="true"><svg class="sao" style="left:42%;top:8%;width:54px;height:54px;color:#fff"><use href="#o-sp"/></svg><svg class="sao" style="left:46%;top:26%;width:24px;height:24px;color:var(--vang)"><use href="#o-sp"/></svg><svg class="sao" style="left:43%;top:50%;width:34px;height:34px;color:var(--vang)"><use href="#o-sp"/></svg><svg class="sao" style="left:20%;top:88%;width:30px;height:30px;color:#fff"><use href="#o-sp"/></svg><svg class="sao" style="left:33%;top:74%;width:46px;height:46px;color:#fff"><use href="#o-sp"/></svg><svg class="sao" style="left:46%;top:88%;width:22px;height:22px;color:var(--vang)"><use href="#o-sp"/></svg><svg class="sao" style="left:80%;top:92%;width:34px;height:34px;color:#fff"><use href="#o-sp"/></svg><svg class="sao" style="left:93%;top:88%;width:22px;height:22px;color:var(--vang)"><use href="#o-sp"/></svg></div><div class="lh"><div><h2><span style="white-space:nowrap">Racontez-nous</span> votre mariage</h2>
  <p>Remplissez quelques lignes puis envoyez. Les idées que vous avez gardées partent avec, et nous vous répondrons par message. Le formulaire est en vietnamien et en français.</p><div class="kenh" id="kenh" hidden></div><div class="mini" id="mini"></div><img class="ngu2" src="logo/ngu.svg" width="180" height="163" alt="" loading="lazy"></div>
- <div class="tf"><iframe id="tally" title="Formulaire de contact, chez nous" width="100%" height="410"></iframe><p><a class="lk tr" id="tally-a" href="https://tally.so/r/2jNpZA?nguon=cheznous" target="_blank" rel="noopener">Ouvrir le formulaire dans une nouvelle page</a></p></div></div></section>
+ <div class="tf"><iframe id="tally" title="Formulaire de contact, chez nous" width="100%" height="410"></iframe></div></div></section>
 <div class="ke-cho cuoi"><img class="om" src="logo/om.svg" width="160" height="144" alt="" loading="lazy"></div>
 <div class="ba-chu" aria-hidden="true"><svg style="color:#bddbff"><use href="#wm"/></svg><svg style="color:#ffde59"><use href="#wm"/></svg><svg style="color:#f9b4cd"><use href="#wm"/></svg></div>
 <footer><nav class="nav fn" aria-label="Pied de page"><a href="#home">Accueil</a><a href="#portfolio">Portfolio</a><a href="#about">À propos</a><a href="#services">Services</a><a href="#how-it-works">Déroulé</a><a href="#contact">Contact</a></nav></footer>
@@ -420,7 +420,6 @@ const KENH=[['Zalo',''],['Instagram','']];
 // Form Tally: gửi kèm nguồn và ý tưởng đã lưu; không tải lại khi khách đã bắt đầu điền
 let tfNear=false,tfBusy=false,tfQ='';
 function tally(){const y=saved.map(i=>by[i].t).join(', ').slice(0,1000),q='nguon=cheznous'+(y?'&y_tuong='+encodeURIComponent(y):'');
- $('tally-a').href='https://tally.so/r/2jNpZA?'+q;
  if(!tfNear||tfBusy||q===tfQ)return;tfQ=q;const f=$('tally');f.removeAttribute('src');f.dataset.tallySrc='https://tally.so/embed/2jNpZA?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&'+q;
  if(window.Tally)Tally.loadEmbeds();else if(!$('tally-js')){const j=document.createElement('script');j.id='tally-js';j.src='https://tally.so/widgets/embed.js';j.onload=()=>Tally.loadEmbeds();j.onerror=()=>{f.src=f.dataset.tallySrc};document.head.append(j)}}
 addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===$('tally'))tfBusy=true}));
