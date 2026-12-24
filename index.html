@@ -275,7 +275,7 @@ const order=[];for(let k=0;k<3;k++)for(let j=0;j<13;j++){const i=(j*5+k*2)%13;or
 // Ảnh bìa nằm sâu hơn trên tường để không lặp ngay bên dưới
 order.splice(30,0,...order.splice(order.findIndex(p=>p.id==='04-1'),1));
 D.forEach(d=>{d.doodle=1;d.m=d.s?'Service':'Tip';order.splice(d.at,0,d)});
-const A=order,by=Object.fromEntries(A.map(p=>[p.id,p]));A.forEach(p=>p.x=plain([p.t,p.n,p.m,...p.tags.map(t=>T[t])].join(' ')+(p.doodle?' '+p.b.replace(/<[^>]+>/g,' '):' yến sơn')));
+const A=order,by=Object.fromEntries(A.map(p=>[p.id,p]));A.forEach(p=>p.x=plain([p.t,p.n,p.m,...p.tags.map(t=>T[t])].join(' ')+(p.doodle?' '+p.b.replace(/<[^>]+>/g,' '):'')));
 let saved=[];try{saved=JSON.parse(localStorage.getItem('nm-luu')||'[]').filter(i=>by[i])}catch{}
 let tag=-1,view='',list=[],homeY=0,cols=0,lim=24;
 const SEC=['dich-vu','quy-trinh','ve-chez-nous','dao'];
