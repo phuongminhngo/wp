@@ -377,7 +377,7 @@ function hidePk(){pk=null;$('pin').hidden=true;$('pin').innerHTML='';if(opener&&
 function closePk(){if(!pk)return;hidePk();try{history.replaceState(null,'','#'+(bh||'home'))}catch{}duong();dispatchEvent(new Event('doihash'))}
 function render(){
  const sv=view==='saved';
- const wd=DC.find(d=>d.id===view),pf=view==='portfolio';$('home').hidden=$('more').hidden=!!(sv||wd||pf);$('v-pf').hidden=!pf;const gt=view==='about';[...$('home').children].forEach(s=>s.hidden=['how-it-works','manifesto','about-us'].includes(s.id)!==gt);document.querySelector('.top .logo img').src='logo/'+(sv?'vang':wd||pf?'xanh':'tim')+'.svg';$('v-dc').hidden=$('kt').hidden=!wd;if(wd){dam(wd);if(chv!==view)chips()}$('map').hidden=!(wd&&wd.dao);if(wd&&wd.dao){nap($('map').querySelector('[data-map]'),wd.dao);$('map').querySelector('p').textContent=BD[wd.dao].d}$('wall').hidden=!(sv||wd);$('hd').hidden=!sv;empty();
+ const wd=DC.find(d=>d.id===view),pf=view==='portfolio';$('home').hidden=$('more').hidden=!!(sv||wd||pf);$('v-pf').hidden=!pf;const gt=view==='about';[...$('home').children].forEach(s=>s.hidden=['how-it-works','manifesto','about-us'].includes(s.id)!==gt);document.querySelector('.top .logo img').src='logo/'+(sv||gt?'vang':wd||pf?'xanh':'tim')+'.svg';$('v-dc').hidden=$('kt').hidden=!wd;if(wd){dam(wd);if(chv!==view)chips()}$('map').hidden=!(wd&&wd.dao);if(wd&&wd.dao){nap($('map').querySelector('[data-map]'),wd.dao);$('map').querySelector('p').textContent=BD[wd.dao].d}$('wall').hidden=!(sv||wd);$('hd').hidden=!sv;empty();
  if(sv){$('hd').textContent='Ý tưởng bạn đã lưu';list=saved.map(i=>by[i]).reverse();
   if(!list.length)empty('Chưa có gì ở đây. Lưu một tấm ảnh để giữ lại.','<a class="btn" href="#1">Xem đám cưới</a>');
  }else if(wd){const w=plain($('q').value).split(/\s+/).filter(Boolean);
@@ -466,7 +466,8 @@ function hien(e,t){
  else an(e,[{opacity:0,translate:'0 22px'},{opacity:1,translate:'0 0'}],o);
 }
 const io=new IntersectionObserver(es=>{let n=0;
- for(const x of es){if(!x.isIntersecting)continue;const e=x.target;io.unobserve(e);if(giam.matches)continue;
+ for(const x of es){if(!x.isIntersecting)continue;const e=x.target;io.unobserve(e);if(giam.matches||!document.getElementById('v-dc').hidden||e.closest('#wall'))continue; // trang album: ảnh và chữ hiện ngay
+
   if(!e.closest('#pin')){const k=khoa(e);if(da.has(k))continue;da.add(k)}
   if(x.boundingClientRect.bottom<innerHeight*.12)continue;
   hien(e,Math.min(n++*70,560))}});
