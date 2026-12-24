@@ -281,7 +281,7 @@ const fmt=h=>{const m=Math.round(h*60);return String(Math.floor(m/60)%24).padSta
 const hex=n=>'#'+n.toString(16).padStart(6,'0');
 
 const W=[
- {name:'Yến & Sơn',label:'Yến & Sơn · Hà Nội',env:'forest',date:'Yến & Sơn, 10 và 13/12/2026',
+ {name:'Đám cưới vầng trăng',label:'Đám cưới vầng trăng · Hà Nội',env:'forest',date:'Hà Nội, 10 và 13/12/2026',
   pal:{main:0xbddbff,acc:0xf6f2ea,cloth:0xffffff,flower:0xf2b9cd,roof:0xfdf3d6},
   notes:['Getting ready in a wooden cabin, timed backwards from the ceremony.','Vendors guided up the forest track with signs and a load-in schedule.','Lanterns and wooden signs lead guests from the car park to the clearing.','Ceremony in the clearing, with a covered plan B if it rains.','Drinks among the trees while the couple take portraits in the woods.','Long tables under the canopy, with a seating plan that mixes both families.','Fairy lights and a folk band, blankets for when it gets cool.']},
  {name:'Couple 2',hide:true,env:'beach',date:'Beach venue · date and guests to come',
@@ -313,7 +313,7 @@ const SP0=[
  {g:2,vi:5,t:'<b>Dinner</b>',s:'Dinner',h:19.5,p:[10,-9],tags:['Seating chart','Menu & diets','Speech order']},
  {g:2,vi:6,t:'First <b>dance</b>',s:'First dance & party',h:22,p:[-10,-11],tags:['Band & playlist','Lighting','Send-off']}
 ];
-// a real wedding: Yến & Sơn, Hà Nội, December 2026
+// a real wedding: Hà Nội, December 2026
 const AN={bGate:[LX,LZ+13],bTray:[LX-7,LZ+2],bAltar:[LX+4,LZ-6],bTent:[LX+9,LZ+5],gGate:[RX-3,RZ+13],gAltar:[RX+4,RZ-5],gRoom:[RX+4,RZ-12],v:[[-17,18],[14.5,-15.5],[9,20.5],[0,9],[-11,-3],[-3.5,-18.500],[12,-3]]};
 W[0].ph=1;W[0].gr=[{n:'Lễ ăn hỏi',sub:"Nhà gái, thứ Năm 10/12"},{n:'Xin dâu & thành hôn',sub:'Hai nhà, Chủ Nhật 13/12'},{n:'Tiệc cưới',sub:'Vin Palace Long Biên, Chủ Nhật 13/12'}];
 W[0].sp=[
@@ -332,7 +332,7 @@ W[0].sp=[
  {g:2,t:'After <b>party</b>',s:'After party',h:12+8/60,p:AN.v[6],tags:['Ban nhạc','Nhóm nhảy','Thiệp cảm ơn'],n:'Ban nhạc chơi năm bài sôi động mở màn after party. Khách ra về với thiệp cảm ơn, đồ ăn còn lại được đóng hộp mang về.'}
 ];
 /* Thêm đám cưới mới: W.push({name:'A & B',ma:'ab',ph:1,env:'forest',date:'A & B, 01/01/2027',pal:W[0].pal,gr:[{n,sub} x3],sp:[{g,t,s,h,tags,n} ...]});
-   Ảnh: anh/ab-00-1.jpg ... và nho/ab-00-1.jpg ... Mục đổi đám cưới tự hiện. Bỏ p thì dùng vị trí của Yến & Sơn. */
+   Ảnh: anh/ab-00-1.jpg ... và nho/ab-00-1.jpg ... Mục đổi đám cưới tự hiện. Bỏ p thì dùng vị trí của đám cưới đầu tiên. */
 W.forEach(w=>w.sp&&w.sp.forEach((s,i)=>{s.p=s.p||W[0].sp[Math.min(i,W[0].sp.length-1)].p}));
 let SP=W[0].sp,GR=W[0].gr;
 const note=i=>SP[i].n||W[sel].notes[SP[i].vi];
