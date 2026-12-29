@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Wedding invitation</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{--red:#b5141f;--deep:#4d0710;--butter:#ffe08a;--jade:#0e5a4b;--pink:#f8bcc6;--b:#b5141f;--bt:#fff3c9;--bar:#ffe08a;--bar-ink:#4d0710;--field:#fff2c4;--r:0px}
+body{font-family:Alegreya,Georgia,serif;font-size:1.2rem;color:var(--deep);background:var(--butter)}
+h1,h2,.guest,.sign{font-family:"Yeseva One",Georgia,serif}
+.tile{height:88px;background:var(--t) center/88px}
+.hero{position:relative;min-height:100svh;background:var(--red);color:var(--butter);display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.hero .txt{align-self:center;text-align:center;padding:5rem 1.25rem 2.500rem}
+.hero h1{font-size:clamp(3.1rem,13.5vw,10.500rem);line-height:1.12}.hero h1 span{display:block}.hero h1 i{font-style:normal;display:block;font-size:.5em;color:var(--pink);line-height:1.1}
+.hero p{font-size:1.35rem;margin-top:1.500rem}
+.floor{height:clamp(176px,30vh,264px);background:var(--t) center top/88px}
+.gate{position:fixed;inset:0;z-index:60;border:0;padding:0;width:100%;height:100%;background:none;perspective:1600px;cursor:pointer;font:inherit;color:var(--butter)}
+.leaf{position:absolute;top:0;bottom:0;width:50.05%;background:linear-gradient(90deg,#a30f1a,#bb1723 50%,#a30f1a);transition:transform 1.9s cubic-bezier(.6,.02,.2,1);overflow:hidden;box-shadow:inset 0 0 0 14px #8d0b15,inset 0 0 0 17px #e8b54a}
+.leaf.l{left:0;transform-origin:0 50%}.leaf.r{right:0;transform-origin:100% 50%}
+.leaf svg{position:absolute;top:44%;height:min(52vh,74vw);width:auto;max-width:none;transform:translateY(-50%)}
+.leaf.l svg{right:0}.leaf.r svg{left:0}
+.gate .ask{position:absolute;left:0;right:0;bottom:9%;font-size:1.35rem;transition:opacity .4s;display:grid;gap:.9rem;justify-items:center;padding:0 2rem}
+.gate .ask b{background:#8d0b15;padding:.2rem 1rem;font-family:"Yeseva One";font-weight:400;font-size:1.7rem;line-height:1.2}
+.gate .ask span{border:2px solid;padding:.55rem 1.4rem;background:#8d0b15}
+.open .leaf.l{transform:rotateY(-104deg)}.open .leaf.r{transform:rotateY(104deg)}.open .ask{opacity:0}.gate.open{pointer-events:none}
+.gate:focus-visible .ask span{outline:3px solid var(--butter);outline-offset:4px}.gate:focus-visible{outline:0}
+.s{padding:clamp(3.500rem,8vw,6.500rem) 0}
+h2{font-size:clamp(2.3rem,6.4vw,4.4rem);margin-bottom:1.800rem}h3{font-weight:800;font-size:1.4rem}
+.loi{text-align:center}.loi .in{max-width:46rem}.guest{font-size:clamp(2rem,6.500vw,3.600rem);color:var(--red);line-height:1.25;margin:.4rem 0 .6rem}
+.parents{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2.500rem 0}.parents h3{color:var(--red)}.parents div+div{border-left:3px double var(--red)}
+.when{font-weight:800;font-size:1.55rem;margin-top:2rem}.where{margin:.3rem 0 1.600rem}
+.story{background:var(--jade);color:#ffeeb6;--focus:#ffe08a}
+.moments{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}.moments figure{border:10px solid var(--butter);margin-bottom:1.1rem}.moments figure img,.moments .slot{aspect-ratio:3/4}.moments h3{color:var(--pink)}
+.day{background:var(--pink)}
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));border:3px solid var(--deep)}
+.prog li{padding:1.500rem;box-shadow:0 0 0 1.500px var(--deep)}.prog time{font-family:"Yeseva One";font-size:2.1rem;color:var(--red);display:block;margin-bottom:.5rem;line-height:1.15}
+.count{display:grid;grid-template-columns:repeat(4,1fr);max-width:40rem;margin:3rem auto 0;gap:4px}.count div{background:var(--red);color:var(--butter);text-align:center;padding:1.1rem .2rem;line-height:1.2}.count b{display:block;font-family:"Yeseva One";font-size:clamp(2rem,8vw,3.600rem)}
+.count-tbc{margin-top:2rem}
+.place .in{display:grid;grid-template-columns:1.1fr 1fr;gap:0 4rem}.place h2,.place .note{grid-column:1/-1}.travel>div+div{margin-top:1.300rem}dt{font-weight:800;color:var(--red)}
+.rsvp{background:var(--red);color:#ffeeb6;--b:#ffe08a;--bt:#4d0710;--field:#8d0b15;--focus:#ffe08a}
+.foot{background:var(--deep);color:var(--butter);text-align:center;--focus:#ffe08a}.sign{font-size:2rem}.sign i{font-style:normal}.foot a{color:inherit}
+@media(max-width:760px){.moments,.place .in{grid-template-columns:1fr}.moments figure img,.moments .slot{aspect-ratio:4/3}.travel{margin-top:2.200rem}.tile,.floor{background-size:66px}.tile{height:66px}.floor{height:198px}}
+</style></head><body>
+<button class="gate" id="gate" type="button"><span class="leaf l" aria-hidden="true"></span><span class="leaf r" aria-hidden="true"></span><span class="ask"><b id="gname"></b><span id="glabel"></span></span></button>
+<header class="hero"><div class="txt"><h1 id="h1"></h1><p id="line"></p></div><div class="floor" aria-hidden="true"></div></header><main id="main"></main>
+<script src="data/couples.js"></script>
+<script src="assets/core.js"></script>
+<script>
+/* The double happiness sign is two halves: one per door. Opening the doors parts them, the wedding joins them. */
+const xi=side=>{const p='M50 2V30M14 14H86M24 30H76M30 42H70V62H30ZM36 70L42 82M64 70L58 82M0 88H100M22 102H78V130H22Z';
+  return`<svg viewBox="${side?'0 -4 112 144':'-12 -4 112 144'}"><path d="${p}" fill="none" stroke="#7a0710" stroke-width="9" transform="translate(1.500 2)"/><path d="${p}" fill="none" stroke="#f3c55b" stroke-width="8.500"/></svg>`};
+document.querySelector(".leaf.l").innerHTML=xi(0);document.querySelector(".leaf.r").innerHTML=xi(1);
+/* Cement tile (gach bong), four quarters around a centre */
+const q=`<path d="M0 0H50V50H0Z" fill="#ffe08a"/><path d="M0 0H26A26 26 0 0 1 0 26Z" fill="#0e5a4b"/><path d="M0 0H14A14 14 0 0 1 0 14Z" fill="#f8bcc6"/><path d="M50 50C28 50 18 38 14 14C38 18 50 28 50 50Z" fill="#b5141f"/><path d="M50 50C38 46 30 38 26 26C38 30 46 38 50 50Z" fill="#f8bcc6"/><path d="M50 0V20L40 10ZM0 50H20L10 40Z" fill="#0e5a4b"/><path d="M50 36A14 14 0 0 0 36 50H50Z" fill="#4d0710"/><path d="M50 43A7 7 0 0 0 43 50H50Z" fill="#ffe08a"/>`;
+const tile=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="176" height="176">${[0,90,180,270].map(a=>`<g transform="rotate(${a} 50 50)">${q}</g>`).join("")}<path d="M0 0H100V100H0Z" fill="none" stroke="#4d0710" stroke-opacity=".35" stroke-width=".8"/></svg>`;
+document.documentElement.style.setProperty("--t",`url("data:image/svg+xml,${encodeURIComponent(tile)}")`);
+const O={vi:"Mở cửa vào chung vui",fr:"Ouvrir les portes",en:"Open the doors"},gate=document.getElementById("gate"),glabel=document.getElementById("glabel"),gname=document.getElementById("gname");
+Invite.start({photos:["assets/photo/ct-gio-trap.jpg","assets/photo/ct-ban-tho.jpg","assets/photo/ct-non-quai-thao.jpg"],onRender(I){const e=I.esc;
+  h1.innerHTML=`<span>${e(I.C.a)}</span><i>&amp;</i><span>${e(I.C.b)}</span>`;line.textContent=I.longDate();glabel.textContent=O[I.lang];gname.textContent=I.guest;gname.hidden=!I.guest;
+  for(const s of[".story",".rsvp"])document.querySelector(s).insertAdjacentHTML("beforebegin",'<div class="tile" aria-hidden="true"></div>')}});
+document.body.style.overflow="hidden";const pageParts=[document.querySelector(".hero"),document.getElementById("main")];pageParts.forEach(p=>p.inert=true);
+gate.onclick=()=>{gate.classList.add("open");document.body.style.overflow="";pageParts.forEach(p=>p.inert=false);setTimeout(()=>gate.remove(),Invite.reduced?0:1950)};
+document.querySelector(".lang").style.zIndex=70;
+</script></body></html>
