@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Wedding invitation</title>
+<link rel="stylesheet" href="chung.css">
+<style>
+/* Plate with scooped corners and an inner line */
+.bien{--q:26px;--m:var(--giay);padding:3.4rem 2rem;position:relative;filter:drop-shadow(2px 5px 6px #0005);
+background:radial-gradient(circle at 0 0,#0000 var(--q),var(--m) calc(var(--q) + .6px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--q),var(--m) calc(var(--q) + .6px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--q),var(--m) calc(var(--q) + .6px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--q),var(--m) calc(var(--q) + .6px)) 100% 100%/51% 51% no-repeat}
+.bien:before{content:"";position:absolute;inset:9px;pointer-events:none;--k:currentColor;opacity:.55;
+background:radial-gradient(circle at 0 0,#0000 var(--q),var(--k) calc(var(--q) + .4px) calc(var(--q) + 1px),#0000 calc(var(--q) + 1.4px)) 0 0/calc(var(--q) + 2px) calc(var(--q) + 2px) no-repeat,radial-gradient(circle at 100% 0,#0000 var(--q),var(--k) calc(var(--q) + .4px) calc(var(--q) + 1px),#0000 calc(var(--q) + 1.4px)) 100% 0/calc(var(--q) + 2px) calc(var(--q) + 2px) no-repeat,radial-gradient(circle at 0 100%,#0000 var(--q),var(--k) calc(var(--q) + .4px) calc(var(--q) + 1px),#0000 calc(var(--q) + 1.4px)) 0 100%/calc(var(--q) + 2px) calc(var(--q) + 2px) no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--q),var(--k) calc(var(--q) + .4px) calc(var(--q) + 1px),#0000 calc(var(--q) + 1.4px)) 100% 100%/calc(var(--q) + 2px) calc(var(--q) + 2px) no-repeat,
+linear-gradient(var(--k),var(--k)) 50% 0/calc(100% - 2*var(--q)) 1px no-repeat,linear-gradient(var(--k),var(--k)) 50% 100%/calc(100% - 2*var(--q)) 1px no-repeat,linear-gradient(var(--k),var(--k)) 0 50%/1px calc(100% - 2*var(--q)) no-repeat,linear-gradient(var(--k),var(--k)) 100% 50%/1px calc(100% - 2*var(--q)) no-repeat}
+.nhan{background-image:url(anh/giay.webp);background-blend-mode:soft-light}
+
+:root{--do:#3d0610;--kem:#f8efdc;--tx:#f8efdc;--b:#4d0a16;--bt:#f8efdc;--ink:#3d0610;--giay:#f8efdc;--bar:#f8efdc;--bar-ink:#4d0a16;--field:#fffaf0;--r:99px}
+body{font-family:"Playfair Display",Georgia,serif;color:var(--tx);background:#1f0308}
+.col{background:var(--do)}
+.sc,.guest,.sign{font-family:"Imperial Script",cursive}
+h2{font-size:2.2rem;margin-bottom:1.5rem;line-height:1.15}h3{font-size:1.15rem}
+.rap{min-height:100svh;padding:5rem 6cqw 2.5rem;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(90% 55% at 50% 0,#7a1626 0,#0000 70%)}
+.ve{position:relative;color:var(--ink);width:100%;filter:drop-shadow(0 10px 18px #0007)}
+.tren,.cuong{background:var(--kem) url(anh/giay.webp);background-blend-mode:soft-light;text-align:center}
+.tren{--h:14px;padding:9cqw 0 5cqw;mask:radial-gradient(circle at 0 0,#0000 18px,#000 18.5px) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 18px,#000 18.5px) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 12px,#000 12.5px) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 12px,#000 12.5px) 100% 100%/51% 51% no-repeat}
+.cuong{padding:5cqw 0 7cqw;border:0;font:inherit;color:inherit;width:100%;display:block;cursor:pointer;position:relative;transform-origin:0 0;transition:transform 1.1s cubic-bezier(.5,0,.8,.5),opacity .5s .7s;mask:radial-gradient(circle at 0 0,#0000 12px,#000 12.5px) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 12px,#000 12.5px) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 18px,#000 18.5px) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 18px,#000 18.5px) 100% 100%/51% 51% no-repeat}
+.cuong:before{content:"";position:absolute;left:18px;right:18px;top:0;border-top:2px dashed #3d061088}
+.xe .cuong{transform:translateY(60cqw) rotate(24deg);opacity:0;pointer-events:none}
+.ve h1{font-size:9.5cqw;line-height:1.1;font-weight:500}.ve .o{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);border-block:1px solid #3d061066;margin:4cqw 0 0;align-items:center}.ve .o>*{min-width:0;padding:3.5cqw 2cqw}.ve .o>*+*{border-left:1px solid #3d061066}
+.phim{background:#140205;padding:6cqw 0;position:relative;overflow:hidden}.phim:before,.phim:after{content:"";position:absolute;left:0;right:0;height:2.6cqw;background:repeating-linear-gradient(90deg,var(--kem) 0 3.2cqw,#0000 3.2cqw 6cqw)}.phim:before{top:1.7cqw}.phim:after{bottom:1.7cqw}
+.cuon{display:flex;gap:1.5cqw;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:0 1.5cqw}.cuon::-webkit-scrollbar{display:none}.cuon img{height:34cqw;width:29cqw;object-fit:cover;flex:none;scroll-snap-align:center}
+.vach{height:12cqw;width:62%;margin:3cqw auto 1.5cqw;display:flex;justify-content:space-between}.vach i{background:#3d0610;height:100%}
+.vaorap{text-align:center;margin-top:1.5rem;opacity:0;transition:opacity .6s .9s;visibility:hidden}.xe~.vaorap{opacity:1;visibility:visible;margin-top:-34cqw}.vaorap .btn{--b:#f8efdc;--bt:#4d0a16}
+.loi .dear,.loi .ask{font-size:1.1rem}.guest{font-size:3.2rem;line-height:1.15;margin:.4rem 0}.parents{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0}.when{font-size:1.35rem;margin-top:1rem}.where{margin-bottom:1.3rem}.loi .btn,.place .btn{--b:#f8efdc;--bt:#4d0a16}
+.moments article{display:grid;grid-template-columns:42% 1fr;gap:1.2rem;text-align:left;align-items:center}.moments article+article{margin-top:1.5rem}.moments article:nth-child(even) figure{order:2}.moments img,.moments .slot{width:100%;aspect-ratio:.8;object-fit:cover}.moments h3{margin-bottom:.3rem;font-size:1.3rem}
+.day{padding-bottom:4rem;background:var(--do)}.prog li+li{margin-top:1.5rem}.prog time{font-size:2.3rem;line-height:1.1;font-variant-numeric:lining-nums}
+.dress{background:var(--kem);color:var(--ink);padding-top:0}.dress .ren{height:92px;margin:0 -10% 2.5rem;background:url(anh/dai-ren-do.webp) center/auto 100% repeat-x;transform:scaleY(-1)}
+.dress .sw{gap:.5rem;margin-top:1.8rem}.dress .sw li{width:21%;aspect-ratio:.78;border-radius:0;border:5px solid #fff;border-bottom-width:24px;box-shadow:0 3px 9px #0003}
+.cd{--n:2.7rem;background:var(--kem);color:var(--ink);padding-top:1rem}
+.place{padding-top:5rem}.travel{margin-top:2rem;text-align:left}.travel div{padding:1rem 0;border-top:1px solid #f8efdc55}dt{font-size:1.15rem;font-weight:600}
+.rsvp .in{width:90%;color:var(--ink);background:var(--kem);padding:3.6rem 2rem 3rem;--s:22px;mask:radial-gradient(circle at 50% 50%,#000 calc(var(--s) - .5px),#0000 var(--s)) 0 0/calc(var(--s)*1.700) calc(var(--s)*1.700) round,linear-gradient(#000 0 0) 50% 50%/calc(100% - var(--s)*1.700) calc(100% - var(--s)*1.700) no-repeat}
+.rsvp form{--r:4px}.rsvp .btn{--r:99px;width:100%}
+.foot{padding:2rem 1rem 3.5rem}.foot a{color:inherit}.sign{font-size:3rem;line-height:1.2}.sign i{font-style:normal}
+
+/* Lettering */
+body{font-family:"Old Standard TT",Georgia,serif}h2{font-family:Imbue;font-size:3rem;line-height:1.05}h3{font-size:1.2rem}.sc,.guest,.sign{font-family:"Old Standard TT";font-style:italic}.guest{font-size:2.2rem;line-height:1.3}.sign{font-size:1.9rem;line-height:1.4}
+.ve h1{font-family:Imbue;font-weight:400;font-size:13cqw;line-height:.98}.prog time{font-family:Imbue;font-size:3rem;line-height:1}.count b{font-family:Imbue;font-size:3.6rem}.moments h3{font-style:italic}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="muc" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></svg><div class="col"><header class="rap" id="rap"></header><main id="main"></main></div>
+<script src="data/cap-doi.js"></script>
+<script src="core.js"></script>
+<script src="fx.js"></script>
+<script>
+const $=s=>document.querySelector(s),ini=n=>n.trim().split(/\s+/).pop()[0].toUpperCase(),E=Invite.esc,C=Invite.C;
+
+const W={vi:{k:"Công chiếu ra mắt",i:"Trân trọng kính mời",x:"Xé vé để vào rạp",v:"Vé mời của",g:"Vào xem",n:"khách mời"},fr:{k:"Grande première",i:"Vous êtes invités",x:"Détachez pour entrer",v:"Billet au nom de",g:"Entrer dans la salle",n:"notre invité"},en:{k:"Grand premiere",i:"You are invited",x:"Tear here to enter",v:"Admit",g:"Take your seat",n:"our guest"}};
+let xe=false;
+Invite.start({photos:["anh/a15.webp","anh/a31.webp","anh/a32.webp"],palette:["#c9ada1","#4d0a16","#b98a4a","#6b4630"],order:["invite","story","day","dress","count","place","rsvp","foot"],onRender(I){const t=W[I.lang],L={vi:"vi-VN",fr:"fr-FR",en:"en-GB"}[I.lang],F=o=>new Intl.DateTimeFormat(L,{timeZone:"Asia/Ho_Chi_Minh",...o}).format(I.date);let s=7;for(const c of C.a+C.b)s=(s*31+c.charCodeAt(0))>>>0;
+$("#rap").innerHTML=`<div class="ve ${xe?"xe":""}"><div class="tren"><p style="font-size:4.2cqw">${t.i}</p><p class="sc muc" style="font-family:Imbue;font-style:normal;font-size:12.5cqw;line-height:1.1">${t.k}</p>
+<div class="o"><h1 class="muc"><span data-fit style="display:block">${E(C.a)}</span><span data-fit style="display:block">&amp; ${E(C.b)}</span></h1><p style="line-height:1.15"><span style="font-family:Imbue;font-size:18cqw;font-variant-numeric:lining-nums;line-height:1;display:block">${F({day:"numeric"})}</span><span data-fit style="font-size:4.6cqw;display:block">${F({month:"long"})}</span><span style="font-size:4.6cqw">${F({year:"numeric"})}</span></p></div>
+<div class="phim"><div class="cuon" tabindex="0" role="group" aria-label="${E(C.a)} &amp; ${E(C.b)}">${["a22","a06","a32","a15","a19","a31","a75"].map(n=>`<img src="anh/${n}.webp" alt="">`).join("")}</div></div></div>
+<button class="cuong" type="button"><span style="font-size:4cqw">${t.v}</span><br><span class="sc" style="font-size:7.4cqw;line-height:1.3;display:block;width:84%;margin:auto" data-fit>${E(I.guest||t.n)}</span><span class="vach" aria-hidden="true">${[...Array(44)].map(()=>{s=(s*1103515245+12345)>>>0;return`<i style="width:${1+(s>>>16)%4}px"></i>`}).join("")}</span><span style="font-size:4cqw">${t.x}</span></button></div>
+<p class="vaorap"><a class="btn" href="#vao">${t.g}</a></p>`;
+$("#main .loi").id="vao";const d=$(".dress .in");if(d)d.insertAdjacentHTML("afterbegin",'<div class="ren" aria-hidden="true"></div>');
+$(".cuong").onclick=()=>{xe=true;$(".ve").classList.add("xe");$(".vaorap a").focus({preventScroll:true})}}});
+FX.start({on:["hat-phim","den-chieu","phao-giay"],open:".cuong",drop:".moments article,.prog li",tilt:".ve",foil:".cd h2",confetti:["#f8efdc","#d9b26a","#8d1c2c"],write:".loi .guest"});
+</script></body></html>

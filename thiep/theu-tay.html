@@ -48,6 +48,7 @@ h3{font-weight:700;font-size:1.3rem}
 <p class="foot-line" id="line"></p></header><main id="main"></main>
 <script src="data/couples.js"></script>
 <script src="assets/core.js"></script>
+<script src="fx.js"></script>
 <script>
 /* Procedural embroidery: every petal, leaf and letter is a list of threads, sewn in order. */
 const rnd=(s=>()=>(s=Math.imul(s^s>>>15,1|s),s^=s+Math.imul(s^s>>>7,61|s),((s^s>>>14)>>>0)/4294967296))(20271218);
@@ -107,4 +108,5 @@ Invite.start({photos:["assets/photo/ct-chim-en.jpg","assets/photo/ct-hoa-do.jpg"
   add(".foot",(L,W,H,k,u)=>{swallow(L,W/2-45*u,55*u,46*u,1,k);swallow(L,W/2+45*u,50*u,42*u,-1,k)})
 }});
 document.fonts.load("700 80px Charm",Invite.C.a+Invite.C.b+"&").then(()=>{hero(6);let w=innerWidth;addEventListener("resize",()=>{if(innerWidth!==w){w=innerWidth;clearTimeout(cv._t);cv._t=setTimeout(()=>hero(0),200)}})});
+FX.start({on:["canh-hoa","dat-xuong"],full:true,drop:".story article",tilt:".story figure",petal:["#f7b3c8","#ffe27a","#ffffff"],bird:"#22405f"});
 </script></body></html>

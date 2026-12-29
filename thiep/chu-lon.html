@@ -38,6 +38,7 @@ h3{font-weight:700;font-size:1.500rem}
 <header class="hero" id="hero"><h1 id="h1"></h1><p id="line"></p></header><main id="main"></main>
 <script src="data/couples.js"></script>
 <script src="assets/core.js"></script>
+<script src="fx.js"></script>
 <script>
 /* Each word always fills the full width. Rows trade height, so the letters squeeze and stretch to make room for each other. */
 const h1=document.getElementById("h1"),hero=document.getElementById("hero");let rows=[],focus=0,cur=[],auto=true;
@@ -59,4 +60,5 @@ hero.addEventListener("pointermove",e=>{const r=h1.getBoundingClientRect();auto=
 const line=document.getElementById("line");
 Invite.start({photos:["assets/photo/d2-banh.jpg","assets/photo/d2-dt2.jpg","assets/photo/d2-tarot.jpg"],onRender(I){document.body.classList.toggle("nodate",!I.date);line.innerHTML=`<span>${I.esc(I.longDate())}</span><span>${I.esc(I.placeName())}</span>`;if(rows.length)layout()}});
 document.fonts.load("800 100px Anybody",Invite.C.a+Invite.C.b+"&").then(()=>{setup();base();if(Invite.reduced){cur=rows.map((r,i)=>i%2?1.200:.8)}layout();if(!Invite.reduced)requestAnimationFrame(frame);addEventListener("resize",layout)});
+FX.start({on:["phao-giay","dat-xuong"],full:true,drop:".moments article,.prog li",tilt:".moments figure",confetti:["#5b0a2a","#ffde59","#a8d4f2","#ffffff"],petal:["#ffde59","#ffffff","#5b0a2a"],heart:["#5b0a2a"]});
 </script></body></html>

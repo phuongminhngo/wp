@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Wedding invitation</title>
+<link rel="stylesheet" href="chung.css">
+<style>
+
+:root{--b:#b4456a;--bt:#fff;--ink:#5b3440;--nen:#fbe3de;--bo:#f2d98a;--bar:#fffaf2;--bar-ink:#b4456a;--field:#fffaf2;--r:3px}
+body{font-family:"EB Garamond",Georgia,serif;font-size:18px;color:var(--ink);background:#f3c9c4}
+.col{background:var(--nen);box-shadow:0 0 50px #0002}
+h2,.guest,.sc,.sign{font-family:Charm,cursive;font-weight:700}h2{font-size:2.5rem;line-height:1.3;color:var(--b);margin-bottom:1.3rem}h3{font-size:1.3rem}
+.mo{position:relative;height:100svh;min-height:max(600px,146cqw);max-height:1000px;overflow:hidden;background:url(anh/ho-thien-nga.webp) 50% 70%/cover}
+.canh{position:absolute;left:50%;bottom:0;height:100%;min-width:100%;aspect-ratio:2/3;transform:translateX(-50%);transform-origin:50% 57%;transition:transform 2.2s 1.1s cubic-bezier(.6,0,.3,1),opacity .7s 2.3s;border:0;padding:0;background:none;font:inherit;color:#fff;cursor:pointer;display:block}
+.canh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3}
+.cua{position:absolute;left:30%;width:39.400%;top:26.500%;height:61%;z-index:2;overflow:hidden}
+.cua i{position:absolute;top:-6%;height:107%;width:29%;background:#dc929b url(anh/rem.webp) 0 0/100% 100%;transition:transform 1.5s cubic-bezier(.6,0,.2,1),width 1.5s cubic-bezier(.6,0,.2,1)}
+.cua i:nth-child(1){left:0;transform-origin:0 0}.cua i:nth-child(2){left:25%}.cua i:nth-child(3){left:49%;scale:-1 1}.cua i:nth-child(4){left:73.500%;scale:-1 1}
+.mo-ra .cua i{width:9%}.mo-ra .cua i:nth-child(1){transform:none}.mo-ra .cua i:nth-child(2){transform:translateX(-200%)}.mo-ra .cua i:nth-child(3){transform:translateX(-380%)}.mo-ra .cua i:nth-child(4){transform:translateX(-200%)}
+.chu-rem{position:absolute;z-index:4;left:31%;width:37.500%;top:38%;text-align:center;transition:opacity .4s;text-shadow:0 1px 5px #8c3a55}.chu-rem .sc{line-height:1.350;display:block}.chu-rem u{display:inline-block;margin-top:5cqw;text-decoration:none;background:#fffaf2;color:var(--b);padding:.6rem 1rem;text-shadow:none;font-size:1.05rem;line-height:1.200}
+.mo-ra .chu-rem{opacity:0}.mo-ra .canh{transform:translateX(-50%) scale(2.700);opacity:0;pointer-events:none}
+.ten{position:absolute;left:8%;right:8%;top:33%;text-align:center;color:#2f5569;opacity:0;transition:opacity 1s 2.6s}.mo-ra .ten{opacity:1}.ten h1{font-family:Charm;font-weight:700;font-size:13cqw;line-height:1.250}.ten h1 span{display:block}.ten p{font-size:1.25rem;margin-top:.8rem}
+.khung{border:1.5px solid #7a5a4d;box-shadow:inset 0 0 0 7px var(--bo),inset 0 0 0 8.5px #7a5a4d;background:#fffaf2;padding:3rem 1.8rem 2.5rem}
+.guest{font-size:2.3rem;line-height:1.350;color:var(--b);margin:.3rem 0}.parents{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.6rem 0}.parents h3{color:var(--b)}.when{font-size:1.4rem;margin-top:1rem}.where{margin-bottom:1.2rem}
+.day{padding-top:0}.day-cu:before{content:"";display:block;width:58%;aspect-ratio:1/1.620;margin:0 auto 1rem;background:url(anh/den-chum.webp) center/contain no-repeat}
+.prog li{padding:1rem 0}.prog li+li{border-top:1.5px solid #7a5a4d55}.prog time{font-family:Charm;font-weight:700;color:var(--b);font-size:1.9rem;line-height:1.200}
+.cd{background:url(anh/ho-thien-nga.webp) 50% 78%/cover;color:#2f5569;--n:2.7rem;padding:3.5rem 0 14rem}.cd h2{color:#2f5569}
+.moments article+article{margin-top:2.2rem}.moments figure{position:relative;width:58%;aspect-ratio:279/478;margin:0 auto .6rem}.moments figure:after{content:"";position:absolute;inset:0;background:url(anh/guong.webp) center/100% 100%}.moments img,.moments .slot{position:absolute;left:13%;top:13%;width:74%;height:60%;object-fit:cover;border-radius:50%}.moments h3{color:var(--b);font-size:1.45rem}
+.story{background:#fffaf2}.place{background:#cfe6ee}.travel{margin-top:2rem}.travel div+div{margin-top:1.2rem}dt{font-size:1.3rem;color:var(--b)}
+.sw li{border-radius:50%;aspect-ratio:1;width:14%;box-shadow:none;border:1.5px solid #7a5a4d}
+.rsvp:before{content:"";display:block;width:52%;aspect-ratio:1.080;margin:0 auto .5rem;background:url(anh/ngong.webp) center/contain no-repeat}.rsvp .btn{width:100%}
+.foot{padding-top:0}.foot:before{content:"";display:block;width:44%;aspect-ratio:.720;margin:0 auto 1rem;background:url(anh/bo-sen.webp) center/contain no-repeat}.foot a{color:inherit}.sign{font-size:2.1rem;color:var(--b)}.sign i{font-style:normal}
+
+/* Lettering */
+h2{font-family:Playfair;font-style:italic;font-weight:400;font-size:2.35rem;line-height:1.25}.guest,.sign{font-family:"Alex Brush";font-weight:400}.guest{font-size:2.7rem;line-height:1.25}.sign{font-size:2.5rem;line-height:1.3}.sc{font-family:"Alex Brush";font-weight:400}h3{font-weight:500}
+.prog time{font-family:Playfair;font-style:italic;font-weight:400;font-size:1.7rem}.cd{background-size:175%;background-position:50% 66%}.cd h2{font-style:italic}.ten{top:31%;color:#27465a}.ten h1{font-family:"Alex Brush";font-weight:400;font-size:12.4cqw;line-height:1.12}.ten p{font-style:italic}
+.chu-rem{left:34%;width:32%;top:43%;text-shadow:none;color:#7a2f49;background:#fffaf2 url(anh/giay.webp);background-blend-mode:soft-light;border:1px solid #7a5a4d;outline:1px solid #7a5a4d;outline-offset:-6px;padding:11% 3% 6%;box-shadow:2px 6px 10px #6b293f66}
+.chu-rem:before{content:"";position:absolute;left:50%;top:0;width:52%;aspect-ratio:1;transform:translate(-50%,-56%);background:url(anh/no-ve.webp) center/contain no-repeat}
+.chu-rem .sc{line-height:1.2}.chu-rem u{margin-top:.5rem;padding:0;background:none;font-style:italic;text-decoration:underline;text-underline-offset:4px;font-size:1rem}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="muc" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></svg><div class="col"><header class="mo" id="mo"></header><main id="main"></main></div>
+<script src="data/cap-doi.js"></script>
+<script src="core.js"></script>
+<script src="fx.js"></script>
+<script>
+const $=s=>document.querySelector(s),ini=n=>n.trim().split(/\s+/).pop()[0].toUpperCase(),E=Invite.esc,C=Invite.C;
+/* Wavy outline that always fits its box */
+function wave(w,h,a,n){const p=[],s=(x0,y0,x1,y1,nx,ny)=>{const L=Math.hypot(x1-x0,y1-y0),k=Math.max(2,Math.round(L/n)*1),m=k*10;for(let i=0;i<m;i++){const t=i/m,o=Math.sin(t*k*2*Math.PI)*a;p.push([x0+(x1-x0)*t+nx*o,y0+(y1-y0)*t+ny*o])}};s(a,a,w-a,a,0,-1);s(w-a,a,w-a,h-a,1,0);s(w-a,h-a,a,h-a,0,1);s(a,h-a,a,a,-1,0);return"M"+p.map(q=>q.map(v=>v.toFixed(1)).join(" ")).join("L")+"Z"}
+const RO=new ResizeObserver(es=>es.forEach(({target:e})=>{const w=e.offsetWidth,h=e.offsetHeight,d=wave(w,h,+e.dataset.a||6,+e.dataset.n||44);if(e.dataset.clip)e.style.clipPath=`path("${d}")`;else{let s=e.querySelector(":scope>svg.lv");if(!s){e.insertAdjacentHTML("afterbegin",'<svg class="lv" aria-hidden="true"><path/></svg>');s=e.firstElementChild}s.setAttribute("viewBox",`0 0 ${w} ${h}`);const p=s.firstElementChild;p.setAttribute("d",d);p.setAttribute("fill",e.dataset.fill||"none");p.setAttribute("stroke",e.dataset.stroke||"currentColor");p.setAttribute("stroke-width",e.dataset.w||3)}}));
+const luon=(e,o)=>{if(!e)return;Object.assign(e.dataset,o||{});if(!e.dataset.clip)e.classList.add("luon");RO.observe(e)};
+const D=o=>new Intl.DateTimeFormat({vi:"vi-VN",fr:"fr-FR",en:"en-GB"}[Invite.lang],{timeZone:"Asia/Ho_Chi_Minh",...o}).format(Invite.date);
+const net=(n,st)=>`<span class="net x" style="--i:url(anh/net-${n}.webp);${st}" aria-hidden="true"></span>`;
+
+const W={vi:{o:"Kéo rèm"},fr:{o:"Ouvrir le rideau"},en:{o:"Draw the curtain"}};let mo=false;
+Invite.start({photos:["anh/a15.webp","anh/a31.webp","anh/a32.webp"],palette:["#f3c9c4","#fff4d2","#cfe6ee","#b9cf9f"],order:["invite","count","story","day","place","dress","rsvp","foot"],onRender(I){
+$("#mo").innerHTML=`<div class="ten tham"><h1 class="muc"><span data-fit>${E(C.a)}</span><span data-fit>&amp; ${E(C.b)}</span></h1><p>${I.longDate()}</p></div>
+<button class="canh" type="button" aria-expanded="${mo}"><span class="cua" aria-hidden="true"><i></i><i></i><i></i><i></i></span><img src="anh/phong-hong.webp" alt=""><span class="chu-rem"><span class="sc" data-fit style="font-size:7.6cqw">${E(C.a)}</span><span class="sc" data-fit style="font-size:7.6cqw">&amp; ${E(C.b)}</span><u>${W[I.lang].o}</u></span></button>`;
+const m=$("#mo");m.classList.toggle("mo-ra",mo);$(".canh").onclick=()=>{mo=true;m.classList.add("mo-ra");$(".canh").setAttribute("aria-expanded",true)};
+$(".loi .in").classList.add("khung");$(".day").insertAdjacentHTML("afterbegin",'<img class="den" src="anh/den-chum.webp" alt="" style="width:58%;margin:0 auto 1rem">')}});
+FX.start({on:["canh-hoa","gon-nuoc","dung-dua","viet-tay"],water:".mo-ra,.cd",sway:".den",write:".ten h1 span",writeDelay:.4,drop:".moments article,.khung",tilt:".moments figure",foil:".loi .guest",bird:"#7a5a4d",petal:["#f2b7c4","#fbdfe2","#ffffff"]});
+</script></body></html>

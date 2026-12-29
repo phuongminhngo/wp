@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Wedding invitation</title>
+<link rel="stylesheet" href="chung.css">
+<style>
+/* Plate with scooped corners and an inner line */
+.bien{--q:26px;--m:var(--giay);padding:3.4rem 2rem;position:relative;filter:drop-shadow(2px 5px 6px #0005);
+background:radial-gradient(circle at 0 0,#0000 var(--q),var(--m) calc(var(--q) + .6px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--q),var(--m) calc(var(--q) + .6px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--q),var(--m) calc(var(--q) + .6px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--q),var(--m) calc(var(--q) + .6px)) 100% 100%/51% 51% no-repeat}
+.bien:before{content:"";position:absolute;inset:9px;pointer-events:none;--k:currentColor;opacity:.55;
+background:radial-gradient(circle at 0 0,#0000 var(--q),var(--k) calc(var(--q) + .4px) calc(var(--q) + 1px),#0000 calc(var(--q) + 1.4px)) 0 0/calc(var(--q) + 2px) calc(var(--q) + 2px) no-repeat,radial-gradient(circle at 100% 0,#0000 var(--q),var(--k) calc(var(--q) + .4px) calc(var(--q) + 1px),#0000 calc(var(--q) + 1.4px)) 100% 0/calc(var(--q) + 2px) calc(var(--q) + 2px) no-repeat,radial-gradient(circle at 0 100%,#0000 var(--q),var(--k) calc(var(--q) + .4px) calc(var(--q) + 1px),#0000 calc(var(--q) + 1.4px)) 0 100%/calc(var(--q) + 2px) calc(var(--q) + 2px) no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--q),var(--k) calc(var(--q) + .4px) calc(var(--q) + 1px),#0000 calc(var(--q) + 1.4px)) 100% 100%/calc(var(--q) + 2px) calc(var(--q) + 2px) no-repeat,
+linear-gradient(var(--k),var(--k)) 50% 0/calc(100% - 2*var(--q)) 1px no-repeat,linear-gradient(var(--k),var(--k)) 50% 100%/calc(100% - 2*var(--q)) 1px no-repeat,linear-gradient(var(--k),var(--k)) 0 50%/1px calc(100% - 2*var(--q)) no-repeat,linear-gradient(var(--k),var(--k)) 100% 50%/1px calc(100% - 2*var(--q)) no-repeat}
+.nhan{background-image:url(anh/giay.webp);background-blend-mode:soft-light}
+
+:root{--pb:#4f0c17;--pb2:#3a0810;--tx:#fbeee2;--b:#4f0c17;--bt:#fbeee2;--nen:#fbf7ef;--ink:#35141a;--giay:#fdf9f1;--bar:#fdf9f1;--bar-ink:#4f0c17;--lua:url(anh/lua-do.webp);--field:#fff;--r:3px}
+[data-mau=nga]{--pb:#eadbc7;--pb2:#dccab1;--tx:#4a3022;--b:#5a3d2b;--bt:#fdf6ea;--ink:#432d20;--bar-ink:#5a3d2b;--lua:url(anh/lua-nga.webp)}
+[data-mau=olive]{--pb:#454b1c;--pb2:#343913;--tx:#f6f1dc;--b:#454b1c;--bt:#f8f3df;--ink:#2d2f16;--bar-ink:#454b1c;--lua:url(anh/lua-olive.webp)}
+[data-mau=hong]{--pb:#cf93a4;--pb2:#bd8092;--tx:#4e1428;--b:#7c2440;--bt:#fff;--ink:#4e1428;--nen:#fdf3f3;--giay:#fff8f8;--bar-ink:#7c2440;--lua:url(anh/lua-hong.webp)}[data-mau=hong] body,[data-mau=hong] .ban{background-image:url(anh/toile.webp)}[data-mau=hong] .cd,[data-mau=hong] .cd h2{color:#4e1428}[data-mau=hong] .day{background:#f7dfe4}
+body{font-family:"Old Standard TT",Georgia,serif;color:var(--ink);background:#e9ddcd url(anh/lua-nga.webp) center/cover fixed}
+.col{background:var(--nen);box-shadow:0 0 40px #0003}
+h2,.guest,.sc{font-family:"Imperial Script",cursive}
+h2{font-size:3.3rem;line-height:1.1;margin-bottom:1.6rem;color:var(--b)}h3{font-size:1.2rem}
+.ban{position:relative;height:352cqw;background:url(anh/lua-nga.webp) center/cover}
+.ban a{color:inherit;text-decoration:none;display:block}.ban a:hover img{filter:drop-shadow(3px 7px 8px #0006)}
+.ban img{filter:drop-shadow(2px 4px 4px #0004)}
+.ban small{font-size:max(12px,2.9cqw);line-height:1.35;display:block}
+.the{background-color:var(--pb);color:var(--tx);display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:2px 5px 9px #0005}
+.the .sc{line-height:1.12}
+.ngay{--m:var(--pb);--q:4.5cqw;color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0}
+.dai{background:#fff;padding:1.4cqw 1.4cqw 0;box-shadow:2px 5px 9px #0005}.dai img{filter:none;width:100%;aspect-ratio:1.25;object-fit:cover;margin-bottom:1.2cqw}.dai p{text-align:center;font-size:max(12px,3cqw);padding:.6cqw 0 1.8cqw}
+.loi{background:var(--lua) center/cover;padding:4rem 0}.loi .in{--giay:#fdf9f1}
+.dear,.ask{font-size:1.05rem}.guest{font-size:2.9rem;line-height:1.15;color:var(--b);margin:.4rem 0}
+.parents{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.8rem 0}.parents h3{color:var(--b);font-size:1.05rem}
+.when{font-size:1.25rem;margin-top:1rem}.where{margin-bottom:1.2rem}
+.moments article{width:80%;background:#fff;padding:12px 12px 20px;box-shadow:2px 6px 14px #0003;rotate:-2deg}.moments article:nth-child(even){margin-left:auto;rotate:2deg}.moments article+article{margin-top:1.6rem}.moments img,.moments .slot{width:100%;aspect-ratio:1.15;object-fit:cover;margin-bottom:.8rem}
+.day{background:#f4ebde}.prog{text-align:left;width:max-content;max-width:100%;margin:auto}.prog li{display:grid;grid-template-columns:4.4rem 1fr;gap:2rem;padding-bottom:1.6rem;position:relative}.prog time{text-align:right;font-size:1.3rem;line-height:1.3;color:var(--b)}
+.prog li:before{content:"";position:absolute;left:5.16rem;top:.55rem;width:9px;height:9px;border-radius:9px;background:var(--b)}.prog li:not(:last-child):after{content:"";position:absolute;left:calc(5.16rem + 4px);top:.6rem;height:100%;width:1px;background:var(--b)}
+.place{background:var(--pb);color:var(--tx)}.place h2{color:var(--tx)}.place .btn{--b:var(--tx);--bt:var(--pb)}.travel{margin-top:2rem}.travel div+div{margin-top:1.2rem}dt{font-size:1.15rem}
+.cd{background:var(--lua) center/cover;color:#fff;--n:2.7rem}.cd h2{color:#fff}[data-mau=nga] .cd,[data-mau=nga] .cd h2{color:var(--ink)}
+[data-mau=do] .cd,[data-mau=olive] .cd{background-image:linear-gradient(#0005,#0005),var(--lua)}
+.rsvp .in{background:#fff;padding:3rem 1.6rem 2rem;box-shadow:2px 6px 18px #0003}.rsvp .in:before{content:"";position:absolute;left:0;right:0;top:-22px;height:46px;background:url(anh/dai-ren.webp) center/auto 100% repeat-x;filter:drop-shadow(0 2px 2px #0002)}.rsvp .btn{width:100%}
+.foot{background:var(--pb);color:var(--tx);padding:3rem 1rem}.foot a{color:inherit}.sign{font-family:"Imperial Script";font-size:2.6rem}.sign i{font-style:normal}
+.mau{position:fixed;z-index:59;left:max(.6rem,calc(50vw - 270px));top:max(.6rem,env(safe-area-inset-top));display:flex;background:var(--bar);border-radius:99px;box-shadow:0 1px 6px #0003}.mau button{width:42px;height:42px;border:0;background:none;padding:10px;cursor:pointer;border-radius:99px}.mau i{display:block;width:22px;height:22px;border-radius:50%;border:1px solid #0003}.mau [aria-pressed=true] i{outline:2px solid var(--b);outline-offset:3px}
+
+/* Lettering */
+body{font-family:Cormorant,Georgia,serif;font-weight:500;font-size:19px;line-height:1.5}
+h2{font-family:Cormorant;font-style:italic;font-weight:400;font-size:2.7rem;margin-bottom:1.4rem}h3{font-weight:500;font-size:1.35rem}.guest,.sign{font-family:"Pinyon Script"}.guest{font-size:2.6rem;line-height:1.3}.sign{font-size:2.3rem;line-height:1.4}
+.sc{font-family:"Pinyon Script"}.sr{font-family:Cormorant;font-style:italic;font-weight:500}.ban small{text-wrap:balance;font-size:max(13px,3.3cqw);line-height:1.3;font-weight:500}
+.the .sc,.ngay .sc{--f1:#e8cfa6;--f2:#fff3d8;color:#ecd6b0}[data-mau=nga] .the .sc,[data-mau=nga] .ngay .sc{--f1:#8a6238;--f2:#d9b27c;color:#7a5531}[data-mau=hong] .the .sc,[data-mau=hong] .ngay .sc{--f1:#5e1830;--f2:#b05a76;color:#5e1830}
+.prog time{font-size:1.45rem}.when{font-size:1.45rem}dt{font-size:1.3rem}.count b{font-family:"Old Standard TT"}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="muc" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></svg><div class="col"><div class="mau" role="group"></div><header class="ban" id="ban"></header><main id="main"></main></div>
+<script src="data/cap-doi.js"></script>
+<script src="core.js"></script>
+<script src="fx.js"></script>
+<script>
+const $=s=>document.querySelector(s),ini=n=>n.trim().split(/\s+/).pop()[0].toUpperCase(),E=Invite.esc,C=Invite.C;
+/* Open envelope: back flap with lace, whatever sits inside, front pocket */
+const phongbi=(inside,mono)=>`<svg viewBox="-30 -30 660 690" style="overflow:visible;filter:drop-shadow(3px 7px 7px #0005)"><defs><clipPath id="cv"><path d="M22 262 300 40 578 262V480H22Z"/></clipPath><pattern id="gr" width="256" height="256" patternUnits="userSpaceOnUse"><image href="anh/giay.webp" width="256" height="256"/></pattern><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-opacity=".16"/></linearGradient></defs>
+<path d="M0 260 300 20 600 260V500H0Z" fill="var(--pb2)"/>
+<g transform="translate(0 260) rotate(-38.66)"><image href="anh/dai-ren.webp" x="-6" y="-46" width="396" height="62"/></g><g transform="translate(300 20) rotate(38.66)"><image href="anh/dai-ren.webp" x="-6" y="-46" width="396" height="62"/></g>
+<g clip-path="url(#cv)">${inside}</g>
+<g><path d="M0 260 272 462Q300 482 328 462L600 260V640H0Z" fill="var(--pb)"/><path d="M0 260 272 462Q300 482 328 462L600 260V640H0Z" fill="url(#sh)"/><path d="M0 260 272 462Q300 482 328 462L600 260V640H0Z" fill="url(#gr)" style="mix-blend-mode:soft-light"/>
+<path d="M0 640 262 440M600 640 338 440" stroke="#000" stroke-opacity=".22" stroke-width="2" fill="none"/><path d="M0 260 272 462Q300 482 328 462L600 260" stroke="#fff" stroke-opacity=".22" stroke-width="2" fill="none"/></g>${mono}</svg>`;
+
+const W={vi:{inv:"Trân trọng báo tin và kính mời",r1:"Trả lời",r2:"Mời bạn hồi âm",st:"Chuyện chúng mình",st2:"Mở xem",d:"Thông tin ngày cưới",d2:"Xem chi tiết",m:["Đỏ rượu","Ngà","Xanh olive","Hồng toile"]},
+fr:{inv:"Vous êtes invités au mariage de",r1:"R.S.V.P.",r2:"Répondre ici",st:"Notre histoire",st2:"À découvrir",d:"Le jour du mariage",d2:"Tous les détails",m:["Bordeaux","Ivoire","Olive","Toile rose"]},
+en:{inv:"You are invited to the wedding of",r1:"R.S.V.P.",r2:"Kindly respond here",st:"Our story",st2:"Take a look",d:"Wedding details",d2:"Explore here",m:["Burgundy","Ivory","Olive","Pink toile"]}};
+const MAU=["do","nga","olive","hong"],HX=["#5a0f1b","#eadbc7","#4d5421","#cf93a4"],PAL={do:["#4f0c17","#8a4152","#a98563","#f3dfc8"],nga:["#432719","#b99f7d","#d3c4b0","#f4ead9"],hong:["#7c2440","#cf93a4","#f2d5db","#8c9a72"],olive:["#4f0c17","#6d3a48","#4d5421","#a3a866"]};
+const q=new URLSearchParams(location.search);let mau=MAU.includes(q.get("m"))?q.get("m"):"do";
+const opt={photos:["anh/a31.webp","anh/a15.webp","anh/a32.webp"],palette:PAL[mau],onRender:ve};
+function ve(I){const t=W[I.lang],k=mau,d=I.date,L={vi:"vi-VN",fr:"fr-FR",en:"en-GB"}[I.lang],F=o=>new Intl.DateTimeFormat(L,{timeZone:"Asia/Ho_Chi_Minh",...o}).format(d);
+document.documentElement.dataset.mau=k;const A=ini(C.a),B=ini(C.b);
+$("#ban").innerHTML=`<h1 class="vh">${E(C.a)} &amp; ${E(C.b)}</h1>
+<div class="x" style="left:17cqw;top:13cqw;width:66cqw">${phongbi('<image href="anh/a22.webp" x="22" y="30" width="556" height="520" preserveAspectRatio="xMidYMin slice"/>',`<g fill="none" stroke="var(--tx)" stroke-width="1.500" opacity=".85"><ellipse cx="300" cy="560" rx="52" ry="58"/><ellipse cx="300" cy="560" rx="46" ry="52"/></g><text x="300" y="574" text-anchor="middle" font-family="Pinyon Script" font-size="40" fill="var(--tx)">${E(A+B)}</text>`)}</div>
+<div class="x" style="left:3cqw;top:50cqw;width:27cqw;rotate:-8deg"><img src="anh/calla.webp" alt=""></div>
+<div class="x the nhan" style="left:6cqw;top:83cqw;width:42cqw;height:59cqw"><small style="padding:0 3cqw">${t.inv}</small><p class="sc" style="font-size:9.4cqw;width:33cqw;margin-top:4cqw" data-fit>${E(C.a)}</p><p class="sr" style="font-size:5.6cqw;line-height:1.1">&amp;</p><p class="sc" style="font-size:9.4cqw;width:33cqw" data-fit>${E(C.b)}</p></div>
+<div class="x" style="left:46cqw;top:68cqw;width:51cqw"><img src="anh/a06.webp" alt="" style="position:absolute;left:24%;top:20%;width:52%;height:60%;object-fit:cover;object-position:50% 85%;border-radius:50%;filter:none"><img src="anh/ren-oval.webp" alt="" style="position:relative"></div>
+<div class="x bien ngay" style="left:51cqw;top:125cqw;width:43cqw;height:62cqw"><p style="font-size:8.5cqw;line-height:1.1">${F({day:"numeric"})}</p><p class="sr" style="font-size:8.4cqw;line-height:1.35;width:34cqw" data-fit>${F({month:"long"})}</p><p style="font-size:8.5cqw;line-height:1.1">${F({year:"numeric"})}</p><small style="margin-top:3.5cqw;padding:0 4cqw">${F({hour:"2-digit",minute:"2-digit"})}<br>${E(I.placeName())}</small></div>
+<div class="x" style="left:4cqw;top:145cqw;width:42cqw"><img src="anh/day-chuyen${k==="do"?"":"-"+k}.webp" alt=""><img class="x" src="anh/no-${k}.webp" alt="" style="left:23%;top:-22%;width:54%;height:auto"><span class="x sc" style="left:17%;top:56%;width:20%;text-align:center;font-size:9cqw;line-height:1;color:#5a3d2b;opacity:.85">${E(A)}</span><span class="x sc" style="left:62%;top:56%;width:20%;text-align:center;font-size:9cqw;line-height:1;color:#5a3d2b">${E(B)}</span></div>
+<div class="x" style="left:39cqw;top:181cqw;width:17cqw"><img src="anh/dau-sap-${k}.webp" alt=""></div>
+<a class="x" href="#rsvp" style="left:24cqw;top:200cqw;width:75cqw"><img src="anh/khay.webp" alt=""><span class="x" style="left:12%;top:19%;width:68%;aspect-ratio:1.5;rotate:-9deg"><svg viewBox="0 0 300 200" style="overflow:visible;filter:drop-shadow(2px 5px 5px #0005)"><path d="M0 0H300V200H0Z" fill="var(--pb)"/><path d="M0 0H300V200H0Z" fill="url(#gr)" style="mix-blend-mode:soft-light"/><g transform="rotate(38.6)"><image href="anh/dai-ren.webp" x="0" y="-15" width="193" height="30" transform="scale(1 -1)"/></g><g transform="translate(300 0) scale(-1 1) rotate(38.6)"><image href="anh/dai-ren.webp" x="0" y="-15" width="193" height="30" transform="scale(1 -1)"/></g><path d="M0 0 150 120 300 0Z" fill="var(--pb)" stroke="#0003"/><path d="M0 0 150 120 300 0Z" fill="#ffffff12"/><text x="150" y="50" text-anchor="middle" font-family="Cormorant" font-style="italic" font-size="36" fill="var(--tx)">${t.r1}</text><text x="150" y="180" text-anchor="middle" font-size="16" fill="var(--tx)">${t.r2}</text></svg></span><img class="x" src="anh/ngoc-trai.webp" alt="" style="left:70%;top:44%;width:34%;rotate:20deg"></a>
+<div class="x dai" style="left:5cqw;top:190cqw;width:24cqw;rotate:-6deg">${["a15","a31","a32","a19"].map(n=>`<img src="anh/${n}.webp" alt="">`).join("")}<p>${F({day:"2-digit",month:"2-digit",year:"2-digit"})}</p></div>
+<div class="x" style="left:2cqw;top:271cqw;width:47cqw"><img src="anh/thien-nga-${k}.webp" alt=""></div>
+<a class="x" href="#story" style="left:49cqw;top:252cqw;width:48cqw"><img src="anh/ren-tim.webp" alt=""><svg class="x" viewBox="0 -10 100 104" style="left:19%;top:15%;width:62%"><path d="M50 90C20 66 2 46 2 24A23 23 0 0 1 50 16 23 23 0 0 1 98 24C98 46 80 66 50 90Z" fill="var(--pb)"/></svg><span class="x" style="left:23%;top:31%;width:54%;text-align:center;color:var(--tx)"><span class="sr" style="font-size:5.4cqw;line-height:1.05;display:block">${t.st}</span><small style="margin-top:.6cqw">${t.st2}</small></span></a>
+<a class="x" href="#day" style="left:28cqw;top:302cqw;width:64cqw;height:44cqw"><img class="x" src="anh/dia-than-${k}.webp" alt="" style="right:0;top:3%;width:41cqw"><span class="x the nhan" style="left:0;top:0;width:44cqw;height:44cqw"><span class="sr" style="font-size:7.6cqw;line-height:1.1;padding:0 3cqw">${t.d}</span><small style="margin-top:3cqw">${t.d2}</small></span></a>
+<div class="x" style="left:4cqw;top:298cqw;width:26cqw"><img src="anh/hoa-do.webp" alt=""></div>`;
+for(const s of["story","day","rsvp"])$("#main ."+s).id=s;$(".loi .in").classList.add("bien");
+$(".mau").innerHTML=MAU.map((m,i)=>`<button type="button" aria-label="${t.m[i]}" title="${t.m[i]}" aria-pressed="${m===k}"><i style="background:${HX[i]}"></i></button>`).join("");
+[...$(".mau").children].forEach((b,i)=>b.onclick=()=>{mau=MAU[i];const u=new URL(location);u.searchParams.set("m",mau);history.replaceState(null,"",u);[...document.querySelectorAll(".sw li")].forEach((e,j)=>e.style.background=PAL[mau][j]);opt.palette=PAL[mau];ve(I);I.fit()});}
+Invite.start(opt);
+FX.start({on:["dung-dua","dat-xuong","lap-lanh","kim-tuyen"],sway:'.ban img[src*="no-"],.ban img[src*="hoa-do"],.ban img[src*="calla"]',drop:".ban>.x:not(:first-of-type),.moments article,.loi .in,.rsvp .in",foil:".the .sc",tilt:".ban>.x",write:".the .sc",petal:["#8e1b30","#5a0f1b","#d98a9b"]});
+</script></body></html>

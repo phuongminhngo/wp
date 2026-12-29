@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Wedding invitation</title>
+<link rel="stylesheet" href="chung.css">
+<style>
+
+:root{--x:#22361f;--kem:#fbfaea;--b:#fbfaea;--bt:#22361f;--ink:#22361f;--bar:#fbfaea;--bar-ink:#22361f;--field:#fff;--r:10px}
+body{font-family:Lora,Georgia,serif;color:var(--kem);background:#121e10}.col{background:var(--x);box-shadow:0 0 60px #0008}
+h2,.guest,.sc,.sign{font-family:"Imperial Script",cursive}h2{font-size:3.3rem;line-height:1.100}h3{font-size:1.15rem}
+h2:after{content:"";display:block;width:1px;height:38px;background:currentColor;margin:1rem auto 1.3rem;opacity:.7}
+.dau{position:relative;height:150cqw;background:linear-gradient(#0b140a55,#0000 26%,#0e180c99 55%,#0e180cee 85%),url(anh/m03.webp) 50% 0/cover}
+.dau h1{position:absolute;left:7%;right:7%;bottom:25cqw;font-family:"Imperial Script";font-size:17cqw;line-height:1.050;text-shadow:0 2px 14px #0008}.dau h1 span{display:block}.dau h1 span+span{text-align:right}.dau b{position:absolute;left:4%;bottom:19cqw;font:400 58cqw/1 Lora;opacity:.2;font-weight:400}
+.sang{color:var(--ink);--b:#22361f;--bt:#fbfaea}
+.loi{padding-top:3rem;margin-top:0}.loi .tc{position:absolute;right:-9%;top:-32cqw;width:60cqw;z-index:3}
+.guest{font-size:3rem;line-height:1.200}.parents{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.7rem 0}.when{font-size:1.25rem;margin-top:1rem}.where{margin-bottom:1.3rem}
+.nha{height:49cqw;margin:2.5rem -3% 0;position:relative;color:#e9e6cf;opacity:.9}
+.prog li+li{margin-top:1.5rem}.prog time{font-family:"Imperial Script";font-size:2.7rem;line-height:1.050}
+.travel{margin-top:2.2rem}.travel div+div{margin-top:1.2rem}dt{font-size:1.2rem}
+.dress{background:linear-gradient(#0e180cb0,#0e180cb0),url(anh/m31.webp) 50% 40%/cover;padding:7rem 0 7.5rem}.sw li{width:15%;aspect-ratio:1;border-radius:50%;border:1px solid #fff8;box-shadow:none}
+.moments article+article{margin-top:2.2rem}.moments img,.moments .slot{width:100%;aspect-ratio:1.250;object-fit:cover;margin-bottom:1rem}
+.cd{--n:2.6rem;padding-bottom:2rem}.f input:not([type=radio]),.f select,.f textarea{color:#22361f}.count b{font-family:Lora}
+.rsvp{padding-bottom:9rem}.rsvp .btn{width:100%}
+.foot{padding:1rem 0 26cqw}.foot a{color:inherit}.sign{font-size:3rem;line-height:1.200}.sign i{font-style:normal}.foot:after{content:"";position:absolute;left:-8%;right:-8%;bottom:-5cqw;aspect-ratio:909/232;background:url(anh/tu-cau-dai.webp) center/100% 100%}
+.don{position:absolute;width:40cqw;z-index:3;pointer-events:none}
+
+/* Lettering */
+body{font-family:Cormorant,Georgia,serif;font-weight:500;font-size:19px;line-height:1.5}h2{font-family:Cormorant;font-style:italic;font-weight:400;font-size:2.8rem}h3{font-weight:500;font-size:1.35rem}.guest,.sign{font-family:"Pinyon Script"}.guest{font-size:2.8rem;line-height:1.25}.sign{font-size:2.4rem;line-height:1.4}
+.dau h1{font-family:"Pinyon Script";font-size:14.5cqw;line-height:1.12;bottom:36cqw;left:8%;right:8%;text-shadow:0 1px 10px #0009}.dau b{font-family:Cormorant;font-size:52cqw;left:28%;bottom:31cqw;opacity:.16}.prog time{font-family:Cormorant;font-size:2.1rem;line-height:1.1}.count b{font-family:Cormorant;font-weight:500;font-size:3.2rem}.when{font-size:1.45rem}dt{font-size:1.35rem}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="muc" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></svg><div class="col"><header class="dau" id="dau"></header><main id="main"></main></div>
+<script src="data/cap-doi.js"></script>
+<script src="core.js"></script>
+<script src="fx.js"></script>
+<script>
+const $=s=>document.querySelector(s),ini=n=>n.trim().split(/\s+/).pop()[0].toUpperCase(),E=Invite.esc,C=Invite.C;
+/* Wavy outline that always fits its box */
+function wave(w,h,a,n){const p=[],s=(x0,y0,x1,y1,nx,ny)=>{const L=Math.hypot(x1-x0,y1-y0),k=Math.max(2,Math.round(L/n)*1),m=k*10;for(let i=0;i<m;i++){const t=i/m,o=Math.sin(t*k*2*Math.PI)*a;p.push([x0+(x1-x0)*t+nx*o,y0+(y1-y0)*t+ny*o])}};s(a,a,w-a,a,0,-1);s(w-a,a,w-a,h-a,1,0);s(w-a,h-a,a,h-a,0,1);s(a,h-a,a,a,-1,0);return"M"+p.map(q=>q.map(v=>v.toFixed(1)).join(" ")).join("L")+"Z"}
+const RO=new ResizeObserver(es=>es.forEach(({target:e})=>{const w=e.offsetWidth,h=e.offsetHeight,d=wave(w,h,+e.dataset.a||6,+e.dataset.n||44);if(e.dataset.clip)e.style.clipPath=`path("${d}")`;else{let s=e.querySelector(":scope>svg.lv");if(!s){e.insertAdjacentHTML("afterbegin",'<svg class="lv" aria-hidden="true"><path/></svg>');s=e.firstElementChild}s.setAttribute("viewBox",`0 0 ${w} ${h}`);const p=s.firstElementChild;p.setAttribute("d",d);p.setAttribute("fill",e.dataset.fill||"none");p.setAttribute("stroke",e.dataset.stroke||"currentColor");p.setAttribute("stroke-width",e.dataset.w||3)}}));
+const luon=(e,o)=>{if(!e)return;Object.assign(e.dataset,o||{});if(!e.dataset.clip)e.classList.add("luon");RO.observe(e)};
+const D=o=>new Intl.DateTimeFormat({vi:"vi-VN",fr:"fr-FR",en:"en-GB"}[Invite.lang],{timeZone:"Asia/Ho_Chi_Minh",...o}).format(Invite.date);
+const net=(n,st)=>`<span class="net x" style="--i:url(anh/net-${n}.webp);${st}" aria-hidden="true"></span>`;
+
+Invite.start({photos:["anh/a15.webp","anh/a19.webp","anh/a32.webp"],palette:["#a9c493","#fbfaea","#22361f","#0d120c"],order:["invite","place","day","dress","story","count","rsvp","foot"],onRender(I){
+$("#dau").innerHTML=`<b aria-hidden="true">&amp;</b><h1><span data-fit>${E(C.a)}</span><span data-fit>${E(C.b)}</span></h1>`;
+const t=(s,c,f,dx)=>{const e=$(s);e.classList.add("xe-giay");e.style.cssText+=`--c:${c};--soi:${f};--dx:${dx}px`;return e};
+const l=t(".loi","#22361f","#fbfaea",0);l.insertAdjacentHTML("beforeend",'<img class="tc" src="anh/tu-cau-goc.webp" alt="" style="scale:-1 1"><div class="nha"><span class="net" style="--i:url(anh/net-biet-thu.webp);width:100%;height:100%"></span></div>');
+t(".day","#fbfaea","#d9d7bf",-210).classList.add("sang");t(".story","#fbfaea","#d9d7bf",-90).classList.add("sang");t(".cd","#22361f","#fffdf0",-330);
+$(".day").insertAdjacentHTML("beforeend",'<img class="don" src="anh/tu-cau-don.webp" alt="" style="left:-11cqw;bottom:-17cqw;rotate:-12deg">');$(".story").insertAdjacentHTML("beforeend",'<img class="don" src="anh/ly.webp" alt="" style="right:-7cqw;bottom:-15cqw;width:50cqw">')}});
+FX.start({on:["bong-la","canh-hoa","dat-xuong"],drop:".moments article,.prog li,.nha",sway:".don",tilt:".loi .tc,.don",write:".dau h1 span",foil:".sign",petal:["#ffffff","#f3f6e2","#dfe9c4"]});
+</script></body></html>

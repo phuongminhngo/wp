@@ -48,6 +48,7 @@ h2{font-size:clamp(2.3rem,6.4vw,4.4rem);margin-bottom:1.800rem}h3{font-weight:80
 <header class="hero"><div class="txt"><h1 id="h1"></h1><p id="line"></p></div><div class="floor" aria-hidden="true"></div></header><main id="main"></main>
 <script src="data/couples.js"></script>
 <script src="assets/core.js"></script>
+<script src="fx.js"></script>
 <script>
 /* The double happiness sign is two halves: one per door. Opening the doors parts them, the wedding joins them. */
 const xi=side=>{const p='M50 2V30M14 14H86M24 30H76M30 42H70V62H30ZM36 70L42 82M64 70L58 82M0 88H100M22 102H78V130H22Z';
@@ -64,4 +65,5 @@ Invite.start({photos:["assets/photo/ct-gio-trap.jpg","assets/photo/ct-ban-tho.jp
 document.body.style.overflow="hidden";const pageParts=[document.querySelector(".hero"),document.getElementById("main")];pageParts.forEach(p=>p.inert=true);
 gate.onclick=()=>{gate.classList.add("open");document.body.style.overflow="";pageParts.forEach(p=>p.inert=false);setTimeout(()=>gate.remove(),Invite.reduced?0:1950)};
 document.querySelector(".lang").style.zIndex=70;
+FX.start({on:["phao-giay","kim-tuyen"],full:true,open:"#gate",drop:".moments article,.prog li",foil:".hero h1 span",confetti:["#b5141f","#ffe08a","#f8bcc6","#0e5a4b"],petal:["#f8bcc6","#ffe08a","#b5141f"]});
 </script></body></html>

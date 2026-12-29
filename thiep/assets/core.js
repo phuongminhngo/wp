@@ -64,7 +64,7 @@
     bar.innerHTML = ["vi", "fr", "en"].map(l => `<button type="button" lang="${l}" aria-label="${{ vi: "Tiếng Việt", fr: "Français", en: "English" }[l]}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join("");
     [...bar.children].forEach(b => b.onclick = () => setLang(b.lang));
     document.getElementById("main").innerHTML = invite(t) + story(t) + day(t) + place(t) + rsvp(t) + foot(t);
-    wire(t); tick(); opt.onRender && opt.onRender(I);
+    wire(t); tick(); opt.onRender && opt.onRender(I); document.dispatchEvent(new Event("thiep"));
   }
   const names = () => `<span>${esc(C.a)}</span> <i>&amp;</i> <span>${esc(C.b)}</span>`;
   function invite(t) {
@@ -134,7 +134,7 @@
       f.hidden = true; done.hidden = false;
       done.innerHTML = `<h3>${c === "yes" ? t.okYes : t.okNo}</h3>${C.rsvpEndpoint ? "" : `<p class="note">${t.preview}</p>`}<button type="button" class="btn alt">${t.again}</button>`;
       done.querySelector("button").onclick = () => { done.hidden = true; f.hidden = false; f.elements.name.focus(); };
-      done.focus(); opt.onReply && opt.onReply(c);
+      done.focus(); opt.onReply && opt.onReply(c); if (c === "yes") document.dispatchEvent(new Event("thiep-yes"));
     };
     const m = document.getElementById("showmap");
     if (m) m.onclick = () => {

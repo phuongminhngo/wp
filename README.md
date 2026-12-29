@@ -15,8 +15,11 @@ Trong `ban-do.html` (và bản `-en`, `-fr`), tìm dòng "Thêm đám cưới m�
 
 ## Thiệp cưới online (`thiep/`)
 
-- `thiep/index.html`: trang giới thiệu bốn kiểu thiệp (Việt, Pháp, Anh)
-- `theu-tay.html`, `cua-do.html`, `rung-thong.html`, `chu-lon.html`: bốn thiệp mẫu
-- `data/couples.js`: toàn bộ nội dung của từng cặp đôi. Thêm một mục mới, rồi mở `cua-do.html?c=ten-muc&l=vi`
+- `thiep/index.html`: danh mục 12 kiểu thiệp (Việt, Pháp, Anh)
+- 8 mẫu mới: `phong-bi` (4 màu: `?m=do|nga|olive|hong`), `ho-sen`, `ve-xem-phim`, `vuon-hong`, `rem-hong`, `cam-tu-cau`, `troi-xanh`, `la-bai`. Dùng chung `chung.css`, `core.js`, nội dung ở `data/cap-doi.js`, hình ở `anh/`
+- `tiec-vuon.html`: tạm ẩn khỏi danh mục, thêm lại một dòng trong `S` của `thiep/index.html` là hiện
+- 4 mẫu trước: `theu-tay`, `cua-do`, `rung-thong`, `chu-lon`. Dùng `assets/`, nội dung ở `data/couples.js`
+- Thêm một cặp đôi: thêm một mục vào file nội dung, rồi mở `ho-sen.html?c=ten-muc&l=vi`
 - Link riêng cho từng khách: thêm `#to=Tên khách` vào cuối link
 - Trả lời tham dự: điền `rsvpEndpoint` (ví dụ địa chỉ Formspree hoặc Google Apps Script). Khi để trống, thiệp báo rõ là câu trả lời chưa được gửi đi
+- Hiệu ứng: `fx.js`. Mỗi mẫu chọn sẵn ở dòng `FX.start({on:[...]})`. Thử nhanh bằng `?fx=canh-hoa,gon-nuoc`, tắt hết bằng `?fx=`, ẩn nút Hiệu ứng bằng `&sach`

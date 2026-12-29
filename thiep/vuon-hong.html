@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Wedding invitation</title>
+<link rel="stylesheet" href="chung.css">
+<style>
+/* Plate with scooped corners and an inner line */
+.bien{--q:26px;--m:var(--giay);padding:3.4rem 2rem;position:relative;filter:drop-shadow(2px 5px 6px #0005);
+background:radial-gradient(circle at 0 0,#0000 var(--q),var(--m) calc(var(--q) + .6px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--q),var(--m) calc(var(--q) + .6px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--q),var(--m) calc(var(--q) + .6px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--q),var(--m) calc(var(--q) + .6px)) 100% 100%/51% 51% no-repeat}
+.bien:before{content:"";position:absolute;inset:9px;pointer-events:none;--k:currentColor;opacity:.55;
+background:radial-gradient(circle at 0 0,#0000 var(--q),var(--k) calc(var(--q) + .4px) calc(var(--q) + 1px),#0000 calc(var(--q) + 1.4px)) 0 0/calc(var(--q) + 2px) calc(var(--q) + 2px) no-repeat,radial-gradient(circle at 100% 0,#0000 var(--q),var(--k) calc(var(--q) + .4px) calc(var(--q) + 1px),#0000 calc(var(--q) + 1.4px)) 100% 0/calc(var(--q) + 2px) calc(var(--q) + 2px) no-repeat,radial-gradient(circle at 0 100%,#0000 var(--q),var(--k) calc(var(--q) + .4px) calc(var(--q) + 1px),#0000 calc(var(--q) + 1.4px)) 0 100%/calc(var(--q) + 2px) calc(var(--q) + 2px) no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--q),var(--k) calc(var(--q) + .4px) calc(var(--q) + 1px),#0000 calc(var(--q) + 1.4px)) 100% 100%/calc(var(--q) + 2px) calc(var(--q) + 2px) no-repeat,
+linear-gradient(var(--k),var(--k)) 50% 0/calc(100% - 2*var(--q)) 1px no-repeat,linear-gradient(var(--k),var(--k)) 50% 100%/calc(100% - 2*var(--q)) 1px no-repeat,linear-gradient(var(--k),var(--k)) 0 50%/1px calc(100% - 2*var(--q)) no-repeat,linear-gradient(var(--k),var(--k)) 100% 50%/1px calc(100% - 2*var(--q)) no-repeat}
+.nhan{background-image:url(anh/giay.webp);background-blend-mode:soft-light}
+
+:root{--do:#560610;--b:#560610;--bt:#f6ecdb;--ink:#3b1a16;--kem:#efe5d3;--giay:#efe5d3;--bar:#f6ecdb;--bar-ink:#560610;--field:#fffaf0;--r:0}
+body{font-family:"EB Garamond",Georgia,serif;font-size:18px;color:var(--ink);background:#2a2119 url(anh/ho-sen-am.webp) center/cover fixed}
+.col{background:var(--do);box-shadow:0 0 60px #0008}
+h2,.guest,.sc,.sign{font-family:Ballet,cursive}h2{font-size:3.1rem;line-height:1.5;margin-bottom:1rem}h3{font-size:1.25rem}
+.dau{position:relative;height:178cqw;background:linear-gradient(#0000 74%,var(--do) 88%),url(anh/ho-sen-am.webp) 50% 60%/cover}
+.khung{left:14cqw;top:20cqw;width:72cqw}.khung .chu{position:absolute;inset:17% 15%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--do)}
+.khung h1{font-family:Ballet,cursive;font-size:12cqw;line-height:1.5;width:100%}.khung h1 span{display:block}
+.dau .x img{filter:drop-shadow(0 5px 6px #0005)}
+.loi{color:#f6ecdb;padding-top:1.5rem}.loi .btn,.lich{--b:#f6ecdb;--bt:#560610}.guest{font-size:2.7rem;line-height:1.55}.parents{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.6rem 0}.when{font-size:1.4rem;margin-top:1rem}.where{margin-bottom:1.3rem}
+.lich{color:#f6ecdb;padding-top:1rem}
+.story{background:var(--kem)}.story h2,.dress h2,.day h2{color:var(--do)}
+.moments article{position:relative}.moments article+article{margin-top:2.4rem}.moments figure{position:relative;width:62%;margin:0 auto 1rem;aspect-ratio:.655}.moments figure:after{content:"";position:absolute;inset:0;background:url(anh/khung-vang.webp) center/100% 100%;filter:drop-shadow(0 5px 6px #0004)}.moments img,.moments .slot{position:absolute;left:15%;top:22%;width:70%;height:67%;object-fit:cover;border-radius:50%}.moments h3{font-size:1.45rem;color:var(--do)}
+.day{background:#fffaf0;padding-top:5rem}.vom{border:9px solid var(--do);border-radius:50cqw 50cqw 0 0;background:var(--kem);padding:6.5rem 1.6rem 2.5rem}.prog li+li{margin-top:1.3rem}.prog time{font-size:1.9rem;line-height:1.1;color:var(--do);font-variant-numeric:lining-nums}
+.dress{background:#fffaf0;padding-bottom:0}.dress .sw{gap:0;margin-top:1.8rem}.dress .sw li{width:15%;aspect-ratio:.27;border-radius:99px;box-shadow:none;border:1px solid #0001}.dress .in:after{content:"";display:block;margin:-5.5rem -9.500% 0;aspect-ratio:895/324;background:url(anh/hoa-hong.webp) center/100% 100%;position:relative}
+.place{color:#f6ecdb;padding-top:5rem}.place .btn{--b:#f6ecdb;--bt:#560610}.travel{margin-top:2rem}.travel div+div{margin-top:1.2rem}dt{font-size:1.3rem}
+.cd{background:linear-gradient(#1d120acc,#1d120acc),url(anh/ho-sen-am.webp) center/cover;color:#f6ecdb;--n:2.7rem}
+.rsvp{background:var(--kem)}.rsvp h2{color:var(--do)}.rsvp .btn{width:100%}.rsvp:before{content:"";display:block;width:44%;aspect-ratio:.78;margin:-1rem auto 1.8rem;background:url(anh/quat.webp) center/contain no-repeat;rotate:32deg}
+.foot{padding:3.5rem 0;color:#560610}.foot .ren{position:relative;width:92%;margin:auto;background:#f6ecdb;padding:5.5rem 4.2rem;}.foot .ren:before{content:"";position:absolute;inset:-6px;border:64px solid;border-image:url(anh/ren-khung.webp) 88/64px round}.foot a{color:inherit}.sign{font-size:2.1rem;line-height:1.6}.sign i{font-style:normal}
+@keyframes bay{50%{translate:0 -2cqw}}.en{animation:bay 5s ease-in-out infinite}.en.b{animation-delay:-2s}
+
+/* Lettering */
+h2{font-family:"Viaoda Libre";font-size:2.7rem;line-height:1.25;margin-bottom:1.3rem}.guest,.sign,.sc{font-family:"Viaoda Libre"}.guest{font-size:2.4rem;line-height:1.35}.sign{font-size:1.8rem;line-height:1.4}h3{font-weight:500}
+.khung h1{font-family:"Viaoda Libre";font-size:11cqw;line-height:1.18}.khung .chu{inset:15% 17%}.khung .chu p{font-size:3.7cqw!important;line-height:1.45}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="muc" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></svg><div class="col"><header class="dau" id="dau"></header><main id="main"></main></div>
+<script src="data/cap-doi.js"></script>
+<script src="core.js"></script>
+<script src="fx.js"></script>
+<script>
+const $=s=>document.querySelector(s),ini=n=>n.trim().split(/\s+/).pop()[0].toUpperCase(),E=Invite.esc,C=Invite.C;
+
+const W={vi:{i:"Chúng mình sắp cưới",a:"và"},fr:{i:"Nous nous marions",a:"et"},en:{i:"We’re getting married",a:"and"}};
+Invite.start({photos:["anh/a22.webp","anh/a15.webp","anh/a32.webp"],palette:["#f7ebe2","#d3cba9","#8d7048","#560610","#43211d","#1f1718"],order:["invite","calendar","story","day","dress","place","count","rsvp","foot"],onRender(I){const t=W[I.lang];
+$("#dau").innerHTML=`<div class="x khung"><img src="anh/the-oval.webp" alt=""><div class="chu tham"><h1 class="ep"><span data-fit>${E(C.a)}</span><small style="display:block;margin:.8cqw 0 1cqw;font:italic 5cqw/1 'EB Garamond'">${t.a}</small><span data-fit>${E(C.b)}</span></h1><p style="font-size:4.4cqw;margin-top:4cqw">${t.i}</p><p style="font-size:4.4cqw">${I.longDate()}</p></div></div>
+<div class="x en" style="left:6cqw;top:12cqw;width:19cqw"><img src="anh/en-1.webp" alt=""></div><div class="x en b" style="right:7cqw;top:88cqw;width:15cqw"><img src="anh/en-3.webp" alt="" style="scale:-1 1"></div>
+<div class="x" style="left:-7cqw;top:122cqw;width:114cqw"><img src="anh/hoa-hong.webp" alt=""></div>`;
+const d=$(".day .in");d.classList.add("vom");const f=$(".foot");f.innerHTML=`<div class="ren">${f.innerHTML}</div>`}});
+FX.start({on:["chim-en","canh-hoa","bong-la","dat-xuong"],drop:".moments article,.vom,.foot .ren",sway:".quat",tilt:".khung,.moments figure",write:".khung h1 span",foil:".lich h2,.loi .guest",petal:["#e7b3b0","#f3d6cf","#7d1a2c"],bird:"#a67c34"});
+</script></body></html>
