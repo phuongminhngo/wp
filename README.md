@@ -16,6 +16,7 @@ Trong `ban-do.html` (và bản `-en`, `-fr`), tìm dòng "Thêm đám cưới m�
 ## Thiệp cưới online (`thiep/`)
 
 - `thiep/index.html`: danh mục 12 kiểu thiệp (Việt, Pháp, Anh)
+- Trang riêng, chỉ có một link dẫn tới từ mục Full planning (`index.html`, `fr.html`, `vi.html`)
 - 8 mẫu mới: `phong-bi` (4 màu: `?m=do|nga|olive|hong`), `ho-sen`, `ve-xem-phim`, `vuon-hong`, `rem-hong`, `cam-tu-cau`, `troi-xanh`, `la-bai`. Dùng chung `chung.css`, `core.js`, nội dung ở `data/cap-doi.js`, hình ở `anh/`
 - `tiec-vuon.html`: tạm ẩn khỏi danh mục, thêm lại một dòng trong `S` của `thiep/index.html` là hiện
 - 4 mẫu trước: `theu-tay`, `cua-do`, `rung-thong`, `chu-lon`. Dùng `assets/`, nội dung ở `data/couples.js`
